@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guía práctica para elaborar tu CV · DIUNSA</title>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Source+Sans+3:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#e9edf3; --page:#fdfdfc; --ink:#1d2733; --muted:#5b6877; --rule:#d6dde6;
+  --navy:#13335c; --blue:#0b64c0; --tint:#eef4fb; --good:#1e6b4a; --bad:#a43a3a;
+  --fs:20px;
+}
+:root[data-theme="sepia"]{--bg:#d9cfbd;--page:#f4ecd8;--ink:#33291a;--muted:#6d5f48;--rule:#d8caa8;--navy:#4a3516;--blue:#8a4b12;--tint:#ebdfc2;--good:#3d6b2f;--bad:#9a3a2a}
+:root[data-theme="night"]{--bg:#0c1118;--page:#151c26;--ink:#d9e0ea;--muted:#93a1b3;--rule:#2a3544;--navy:#bcd6f5;--blue:#6db1ff;--tint:#1b2533;--good:#6fcf9f;--bad:#f08a8a}
+*{box-sizing:border-box}
+html{scroll-padding-top:4.5rem}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Source Serif 4",Georgia,serif;font-size:var(--fs);line-height:1.7;transition:background .2s}
+a{color:var(--blue)}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+
+/* barra */
+.bar{position:sticky;top:0;z-index:20;background:var(--page);border-bottom:1px solid var(--rule);font-family:"Source Sans 3",system-ui,sans-serif;font-size:15px}
+.bar-in{max-width:980px;margin:auto;display:flex;align-items:center;gap:.5rem;padding:.55rem 1rem}
+.bar .title{font-weight:600;color:var(--navy);margin-right:auto;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar button,.bar select{font:inherit;color:var(--ink);background:transparent;border:1px solid var(--rule);border-radius:6px;padding:.35rem .65rem;cursor:pointer;max-width:48vw}
+.bar button:hover,.bar select:hover{border-color:var(--blue)}
+.progress{height:3px;background:var(--rule)}
+.progress i{display:block;height:100%;width:0;background:var(--blue);transition:width .25s}
+
+/* libro */
+.book{max-width:980px;margin:2rem auto 1rem;padding:0 1rem}
+.chapter{background:var(--page);border:1px solid var(--rule);border-radius:4px;padding:clamp(1.5rem,6vw,4.5rem) clamp(1.25rem,7vw,5.5rem);box-shadow:0 1px 0 var(--rule),0 18px 40px -22px rgba(10,25,45,.35);margin-bottom:2rem}
+.js .chapter{display:none;min-height:70vh}
+.js .chapter.on{display:block}
+.chapter>*{max-width:34em;margin-left:auto;margin-right:auto}
+.chapter>.wide{max-width:40em}
+.num{font-size:5rem;line-height:1;font-weight:700;color:var(--blue);opacity:.9;margin:0 auto .25rem;font-feature-settings:"lnum"}
+h1,h2{color:var(--navy);line-height:1.2;letter-spacing:-.01em;margin:0 auto 1.5rem}
+h2{font-size:1.9rem;font-weight:700}
+h3{color:var(--navy);font-size:1.15rem;margin:2.2rem auto .5rem}
+p{margin:0 auto 1.1rem;hyphens:auto}
+.chapter>p:first-of-type:not(.small){font-size:1.05em}
+.small{font-size:.8em;color:var(--muted)}
+ul.plain{padding-left:1.2rem}
+ul.plain li{margin-bottom:.4rem}
+
+/* portada */
+.cover{text-align:left;display:flex;flex-direction:column;justify-content:center;min-height:70vh}
+.cover .org{font-family:"Source Sans 3",sans-serif;font-weight:600;color:var(--blue);margin-bottom:2.5rem;border-bottom:2px solid var(--blue);display:inline-block;padding-bottom:.3rem;width:max-content}
+.cover h1{font-size:clamp(2.4rem,7vw,3.8rem);font-weight:700;margin-bottom:1rem}
+.cover .sub{font-style:italic;font-size:1.3em;color:var(--muted);margin-bottom:2rem}
+.cover .for{border-left:3px solid var(--rule);padding-left:1rem;color:var(--muted);font-size:.85em}
+.start{font-family:"Source Sans 3",sans-serif;font-size:16px;margin-top:1.5rem;background:var(--navy);color:var(--page);border:0;border-radius:6px;padding:.7rem 1.2rem;cursor:pointer;width:max-content}
+.start:hover{background:var(--blue)}
+
+/* componentes */
+.note{background:var(--tint);border-left:4px solid var(--blue);padding:.9rem 1.1rem;border-radius:0 6px 6px 0;font-size:.92em}
+.example{border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);padding:1rem 0;margin:1.5rem auto}
+.example .tag{font-family:"Source Sans 3",sans-serif;font-size:.75em;font-weight:600;color:var(--blue);display:block;margin-bottom:.4rem}
+.example blockquote{margin:0;font-style:italic}
+dl.fields{margin:1.5rem auto}
+dl.fields dt{font-weight:700;color:var(--navy);margin-top:1.2rem}
+dl.fields dd{margin:.15rem 0 0;color:var(--ink)}
+.cmp{width:100%;border-collapse:collapse;font-size:.88em;margin:1.2rem auto}
+.cmp th{text-align:left;padding:.5rem .8rem;border-bottom:2px solid var(--rule);font-family:"Source Sans 3",sans-serif}
+.cmp th:first-child{color:var(--bad)} .cmp th:last-child{color:var(--good)}
+.cmp td{padding:.7rem .8rem;border-bottom:1px solid var(--rule);vertical-align:top;width:50%}
+.cmp td:last-child{border-left:1px solid var(--rule)}
+.sheet{border:1px solid var(--rule);background:var(--tint);padding:1.5rem;font-size:.82em;line-height:1.55;border-radius:3px;margin:1.5rem auto}
+.sheet .nm{font-size:1.6em;font-weight:700;color:var(--navy);letter-spacing:.02em}
+.sheet .ct{color:var(--muted);margin-bottom:1rem;padding-bottom:.7rem;border-bottom:2px solid var(--navy)}
+.sheet h4{margin:1rem 0 .2rem;color:var(--blue);font-family:"Source Sans 3",sans-serif;font-size:1em}
+.sheet p{margin:0 0 .3rem}.sheet ul{margin:.2rem 0;padding-left:1.1rem}
+.sheet .tg{font-family:"Source Sans 3",sans-serif;font-size:.85em;color:var(--muted);font-style:italic;margin-bottom:.8rem}
+.check{list-style:none;padding:0;margin:1.2rem auto}
+.check li{display:flex;gap:.8rem;padding:.65rem 0;border-bottom:1px solid var(--rule)}
+.check input{width:1.2rem;height:1.2rem;margin-top:.45rem;accent-color:var(--blue);flex:none}
+.check label{cursor:pointer}
+.check input:checked+label{color:var(--muted);text-decoration:line-through}
+.refs{padding-left:1.4rem}.refs li{margin-bottom:1rem;padding-left:.3rem;word-break:break-word;font-size:.88em}
+
+/* navegación */
+.pager{max-width:980px;margin:0 auto 3rem;padding:0 1rem;display:flex;gap:1rem;justify-content:space-between;font-family:"Source Sans 3",sans-serif}
+.pager button{flex:1;max-width:48%;text-align:left;font:inherit;font-size:15px;color:var(--ink);background:var(--page);border:1px solid var(--rule);border-radius:6px;padding:.8rem 1rem;cursor:pointer}
+.pager button:last-child{text-align:right}
+.pager button:hover:not(:disabled){border-color:var(--blue)}
+.pager button:disabled{opacity:.35;cursor:default}
+.pager small{display:block;color:var(--muted);font-size:12px}
+.pager b{color:var(--navy);font-weight:600}
+.foot{text-align:center;color:var(--muted);font-size:13px;font-family:"Source Sans 3",sans-serif;padding:0 1rem 2rem}
+
+@media(max-width:600px){.num{font-size:3.6rem}.bar .title{display:none}.bar select{max-width:none;flex:1}}
+@media print{.bar,.pager,.start,.foot{display:none!important}body{background:#fff;font-size:12pt}.js .chapter{display:block!important;min-height:0}.chapter{box-shadow:none;border:0;break-after:page}}
+</style>
+</head>
+<body>
+<header class="bar">
+  <div class="bar-in">
+    <span class="title">DIUNSA · Guía para tu CV</span>
+    <select id="toc" aria-label="Ir a un capítulo"></select>
+    <button id="sm" aria-label="Reducir letra">A−</button>
+    <button id="lg" aria-label="Aumentar letra">A+</button>
+    <button id="th" aria-label="Cambiar tema de lectura">Tema</button>
+  </div>
+  <div class="progress"><i id="pg"></i></div>
+</header>
+
+<main class="book" id="book">
+
+<article class="chapter cover" id="portada" data-title="Portada">
+  <div class="org">DIUNSA · Coordinación de Reclutamiento y Selección · 2026</div>
+  <h1>Tu currículum vitae</h1>
+  <p class="sub">Guía práctica para prepararte para tu próxima oportunidad</p>
+  <p class="for">Presenta tus habilidades, conocimientos y experiencias con claridad para dar el siguiente paso en tu desarrollo profesional. Dirigida a practicantes y personas que buscan sus primeras oportunidades laborales. Su objetivo es ayudarte a organizar un CV claro, veraz y relevante para la vacante a la que deseas postularte.</p>
+  <button class="start" data-go="1">Comenzar a leer</button>
+</article>
+
+<article class="chapter" id="s1" data-title="1. Prepara tu CV">
+  <div class="num">1</div>
+  <h2>Prepara tu CV para tu próxima oportunidad</h2>
+  <p>El currículum vitae (CV) es un documento que reúne información pertinente sobre la formación, experiencia y competencias de una persona. Su función es mostrar, de forma clara y veraz, por qué su perfil puede responder a una vacante.</p>
+  <p>No es necesario contar con empleo previo para preparar un CV: las prácticas, proyectos académicos y actividades de voluntariado también pueden demostrar aprendizajes y capacidades cuando son relevantes.</p>
+  <p>Antes de comenzar, identifica el puesto al que deseas postularte, revisa sus requisitos y selecciona las experiencias que mejor muestran tus capacidades. Puedes preparar diferentes versiones de tu CV para distintas vacantes, siempre con información verdadera.</p>
+</article>
+
+<article class="chapter" id="s2" data-title="2. Información esencial">
+  <div class="num">2</div>
+  <h2>Organiza la información esencial</h2>
+  <p>Cada sección de tu CV debe cumplir una función clara. Incluye información útil para la vacante y evita datos que no aporten a la evaluación de tu perfil.</p>
+  <dl class="fields">
+    <dt>Datos de contacto</dt><dd>Nombre y apellidos, ciudad o municipio, teléfono activo, correo formal y, si es pertinente, enlace a portafolio o perfil profesional.</dd>
+    <dt>Perfil profesional</dt><dd>Presentación breve que indique qué estudias o has estudiado, qué sabes hacer y a qué tipo de puesto deseas contribuir.</dd>
+    <dt>Experiencia y prácticas</dt><dd>Organización, puesto o tipo de práctica, fechas y funciones relevantes, con aportes o resultados comprobables cuando existan.</dd>
+    <dt>Formación</dt><dd>Título o programa académico, centro de estudios y fechas. Si continúas estudiando, indica “En curso”.</dd>
+    <dt>Habilidades</dt><dd>Conocimientos técnicos, herramientas digitales e idiomas; habilidades interpersonales relacionadas con actividades reales.</dd>
+    <dt>Formación complementaria</dt><dd>Cursos, certificaciones y proyectos relevantes para el cargo.</dd>
+  </dl>
+  <div class="note">Evita incluir información personal no necesaria para valorar tus competencias, como dirección domiciliaria exacta, número de identidad, estado civil o religión, salvo que exista una solicitud legítima y pertinente. La fotografía no es un requisito universal; consulta las indicaciones de la vacante.</div>
+</article>
+
+<article class="chapter" id="s3" data-title="3. Perfil profesional">
+  <div class="num">3</div>
+  <h2>Redacta un perfil profesional concreto</h2>
+  <p>El perfil profesional suele ocupar entre dos y cuatro líneas. Conviene que identifique tu formación, una o dos capacidades específicas y el tipo de contribución que puedes ofrecer. Sustituye las frases genéricas por información demostrable.</p>
+  <div class="example">
+    <span class="tag">Ejemplo para una persona que inicia su trayectoria</span>
+    <blockquote>“Estudiante de Administración de Empresas con experiencia de práctica en organización documental, registro de información y atención de consultas. Manejo herramientas básicas de ofimática y busco contribuir al seguimiento ordenado de procesos administrativos”.</blockquote>
+  </div>
+  <p class="small">Este texto es ficticio. Cada practicante debe ajustarlo a su propia formación, habilidades y actividades realizadas.</p>
+</article>
+
+<article class="chapter" id="s4" data-title="4. Prácticas y experiencia">
+  <div class="num">4</div>
+  <h2>Presenta tus prácticas como experiencia relevante</h2>
+  <p>Las prácticas profesionales pueden incluirse en la sección “Experiencia” o “Prácticas profesionales”. Señala el área, período y tareas principales, con verbos de acción y sin atribuirte responsabilidades de otras personas.</p>
+  <div class="example">
+    <span class="tag">Ejemplo ficticio</span>
+    <p><strong>Practicante de Recursos Humanos</strong> · Organización de ejemplo · septiembre–noviembre de 2026</p>
+    <ul class="plain">
+      <li>Apoyé en la organización y revisión de expedientes de candidatos.</li>
+      <li>Colaboré en el seguimiento de entrevistas y en el registro de información del proceso de selección.</li>
+      <li>Preparé documentación y materiales de apoyo conforme a las instrucciones del área.</li>
+    </ul>
+  </div>
+  <p>Cuando tengas resultados verificables, puedes añadirlos: cantidad de documentos organizados, actividades apoyadas o herramientas utilizadas. No inventes porcentajes, ahorros ni cifras.</p>
+  <h3>De una tarea a una contribución clara</h3>
+  <table class="cmp wide">
+    <thead><tr><th>Muy general</th><th>Más concreto y verificable</th></tr></thead>
+    <tbody>
+      <tr><td>“Hice documentos”.</td><td>“Organicé expedientes de ingreso y verifiqué que la documentación estuviera completa”.</td></tr>
+      <tr><td>“Ayudé en entrevistas”.</td><td>“Apoyé la programación de entrevistas y registré información inicial de candidatos, bajo supervisión”.</td></tr>
+      <tr><td>“Soy bueno con Excel”.</td><td>“Elaboré una hoja de seguimiento en Excel para registrar tareas y fechas del equipo”.</td></tr>
+    </tbody>
+  </table>
+</article>
+
+<article class="chapter" id="s5" data-title="5. Competencias y formación">
+  <div class="num">5</div>
+  <h2>Describe competencias y formación sin exagerar</h2>
+  <p>Las habilidades técnicas son conocimientos que puedes utilizar, como Excel, atención al cliente, elaboración de informes o manejo de herramientas propias de tu especialidad. Las habilidades interpersonales incluyen comunicación, colaboración, organización y resolución de problemas. Incluye solo las que puedas explicar mediante un ejemplo real.</p>
+  <p>En idiomas, indica un nivel que puedas demostrar; cuando lo conozcas, puedes usar una referencia como A1, A2, B1, B2, C1 o C2. En formación, distingue claramente entre título obtenido, estudios en curso y cursos de corta duración.</p>
+</article>
+
+<article class="chapter" id="s6" data-title="6. Ejemplo de CV">
+  <div class="num">6</div>
+  <h2>Ejemplo de currículum para primer empleo</h2>
+  <p>Usa este modelo como referencia visual. Adáptalo a tu formación, experiencia y a la vacante que te interesa.</p>
+  <div class="sheet wide">
+    <div class="tg">Modelo demostrativo · Datos ficticios</div>
+    <div class="nm">MARÍA EJEMPLO</div>
+    <div class="ct">Tegucigalpa, Honduras | maria.ejemplo@correo.com | 9999-0000</div>
+    <h4>Perfil</h4>
+    <p>Estudiante de Administración con práctica en organización de documentos y seguimiento de actividades administrativas.</p>
+    <h4>Prácticas</h4>
+    <p><strong>Asistente en práctica</strong> | Organización de ejemplo | 2026</p>
+    <ul><li>Registré información en hojas de seguimiento.</li><li>Apoyé en la clasificación de documentos y consultas internas.</li></ul>
+    <h4>Formación</h4>
+    <p><strong>Bachillerato Técnico Profesional en Administración</strong> | Centro educativo de ejemplo | 2026</p>
+    <h4>Habilidades</h4>
+    <p>Word, Excel básico, organización documental y comunicación.</p>
+    <h4>Cursos</h4>
+    <p><strong>Excel básico</strong> | Entidad formativa de ejemplo | 2026</p>
+  </div>
+</article>
+
+<article class="chapter" id="s7" data-title="7. Presentación y envío">
+  <div class="num">7</div>
+  <h2>Presentación y envío del archivo</h2>
+  <p>Prioriza una presentación limpia, títulos fácilmente reconocibles, ortografía correcta y orden cronológico claro. Para quien comienza su trayectoria, una página suele ser suficiente si permite mostrar lo relevante; no se trata de un límite obligatorio.</p>
+  <p>Si la postulación se realiza mediante una plataforma automatizada, es prudente usar un formato sencillo, con texto seleccionable y sin tablas complejas ni elementos decorativos que dificulten la lectura.</p>
+  <p>Guarda el documento en PDF cuando así lo solicite la empresa. Si la convocatoria exige otro formato, sigue sus instrucciones. Utiliza un nombre de archivo identificable, por ejemplo: <strong>Nombre_Apellido_CV.pdf</strong>.</p>
+</article>
+
+<article class="chapter" id="s8" data-title="8. Errores frecuentes">
+  <div class="num">8</div>
+  <h2>Errores frecuentes y cómo corregirlos</h2>
+  <table class="cmp wide">
+    <thead><tr><th>Evita</th><th>En su lugar</th></tr></thead>
+    <tbody>
+      <tr><td>Repetir “responsable y proactivo” sin evidencia.</td><td>Incluye una actividad concreta que demuestre la competencia.</td></tr>
+      <tr><td>Afirmar puestos, fechas o logros inexistentes.</td><td>Describe honestamente prácticas, proyectos y aprendizajes.</td></tr>
+      <tr><td>Enviar un CV idéntico a todas las vacantes.</td><td>Ajusta el orden y el contenido según el puesto.</td></tr>
+      <tr><td>Utilizar letras pequeñas o diseños saturados.</td><td>Deja espacio, emplea encabezados claros y prioriza lo importante.</td></tr>
+      <tr><td>Agregar datos personales innecesarios.</td><td>Incluye solo información pertinente para el proceso.</td></tr>
+    </tbody>
+  </table>
+</article>
+
+<article class="chapter" id="s9" data-title="9. Revisión final">
+  <div class="num">9</div>
+  <h2>Revisión antes de postularte</h2>
+  <p>Usa esta lista para confirmar que tu CV está listo antes de enviarlo. Puedes marcar cada punto a medida que lo verifiques.</p>
+  <ul class="check">
+    <li><input type="checkbox" id="c1"><label for="c1">He identificado el puesto al que deseo aplicar.</label></li>
+    <li><input type="checkbox" id="c2"><label for="c2">Mis datos de contacto son correctos y están activos.</label></li>
+    <li><input type="checkbox" id="c3"><label for="c3">La formación, los períodos y las actividades descritas son verdaderos.</label></li>
+    <li><input type="checkbox" id="c4"><label for="c4">Mi CV muestra habilidades relacionadas con la vacante.</label></li>
+    <li><input type="checkbox" id="c5"><label for="c5">He revisado la ortografía y la legibilidad del documento.</label></li>
+    <li><input type="checkbox" id="c6"><label for="c6">El archivo abre correctamente y tiene un nombre profesional.</label></li>
+  </ul>
+</article>
+
+<article class="chapter" id="s10" data-title="10. Mantén tu CV actualizado">
+  <div class="num">10</div>
+  <h2>Mantén actualizado tu CV</h2>
+  <p>Al concluir tus prácticas, registra las actividades que desarrollaste, las herramientas que aprendiste a utilizar y los aportes que puedas demostrar.</p>
+  <p>Actualiza tu CV al adquirir nuevas competencias y conserva una versión editable para adaptarla a futuras oportunidades.</p>
+</article>
+
+<article class="chapter" id="fuentes" data-title="Fuentes de consulta">
+  <h2>Fuentes de consulta</h2>
+  <ol class="refs">
+    <li>Comisión Europea. (s. f.). <em>Crear tu CV Europass</em>. Europass. <a href="https://europass.europa.eu/es/create-europass-cv" target="_blank" rel="noopener">https://europass.europa.eu/es/create-europass-cv</a></li>
+    <li>Consejo de la Unión Europea. (s. f.). <em>Breve guía para lograr un currículum eficaz en las instituciones de la UE</em>. <a href="https://www.consilium.europa.eu/es/general-secretariat/careers/candidate-toolkit/effective-cvs-for-eu-jobs/" target="_blank" rel="noopener">https://www.consilium.europa.eu/es/general-secretariat/careers/candidate-toolkit/effective-cvs-for-eu-jobs/</a></li>
+    <li>Servicio Navarro de Empleo–Nafar Lansare. (s. f.). <em>Claves al preparar un currículum vitae</em>. Gobierno de Navarra. <a href="https://www.navarra.es/es/empleo/orientacion-profesional/claves-al-preparar-un-curriculum-vitae" target="_blank" rel="noopener">https://www.navarra.es/es/empleo/orientacion-profesional/claves-al-preparar-un-curriculum-vitae</a></li>
+  </ol>
+</article>
+</main>
+
+<nav class="pager" id="pager" aria-label="Navegación entre capítulos">
+  <button id="prev"><small>Anterior</small><b></b></button>
+  <button id="next"><small>Siguiente</small><b></b></button>
+</nav>
+<div class="foot">DIUNSA · Guía práctica para elaborar tu currículum vitae · Recurso de orientación laboral</div>
+
+<script>
+(function(){
+  document.documentElement.classList.add('js');
+  var ch=[].slice.call(document.querySelectorAll('.chapter')), cur=0;
+  var toc=document.getElementById('toc'), pg=document.getElementById('pg');
+  var prev=document.getElementById('prev'), next=document.getElementById('next');
+  var root=document.documentElement, themes=['light','sepia','night'];
+  function store(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}}
+
+  ch.forEach(function(c,i){var o=document.createElement('option');o.value=i;o.textContent=c.dataset.title;toc.appendChild(o)});
+
+  function show(i,push){
+    cur=Math.max(0,Math.min(ch.length-1,i));
+    ch.forEach(function(c,k){c.classList.toggle('on',k===cur)});
+    toc.value=cur;
+    pg.style.width=(cur/(ch.length-1)*100)+'%';
+    var p=ch[cur-1],n=ch[cur+1];
+    prev.disabled=!p; next.disabled=!n;
+    prev.querySelector('b').textContent=p?p.dataset.title:'';
+    next.querySelector('b').textContent=n?n.dataset.title:'';
+    if(push!==false){history.replaceState(null,'','#'+ch[cur].id)}
+    window.scrollTo(0,0);
+  }
+  function fromHash(){
+    var id=location.hash.slice(1),i=ch.findIndex(function(c){return c.id===id});
+    show(i<0?0:i,false);
+  }
+  prev.onclick=function(){show(cur-1)};
+  next.onclick=function(){show(cur+1)};
+  toc.onchange=function(){show(+toc.value)};
+  document.querySelector('[data-go]').onclick=function(){show(1)};
+  window.addEventListener('hashchange',fromHash);
+  document.addEventListener('keydown',function(e){
+    if(/INPUT|SELECT|TEXTAREA/.test(e.target.tagName)||e.ctrlKey||e.metaKey||e.altKey)return;
+    if(e.key==='ArrowRight')show(cur+1);
+    if(e.key==='ArrowLeft')show(cur-1);
+  });
+
+  var fs=parseInt(store('cv-fs'))||20;
+  function size(d){fs=Math.max(16,Math.min(28,fs+d));root.style.setProperty('--fs',fs+'px');store('cv-fs',fs)}
+  document.getElementById('sm').onclick=function(){size(-2)};
+  document.getElementById('lg').onclick=function(){size(2)};
+  size(0);
+
+  var t=store('cv-theme')||'light';
+  function theme(n){t=n;if(n==='light')root.removeAttribute('data-theme');else root.setAttribute('data-theme',n);store('cv-theme',n)}
+  document.getElementById('th').onclick=function(){theme(themes[(themes.indexOf(t)+1)%3])};
+  theme(t);
+
+  fromHash();
+})();
+</script>
+</body>
+</html>

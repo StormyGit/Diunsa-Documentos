@@ -1,0 +1,50 @@
+{
+  "direccion": [
+    {
+      "type": "FISICO",
+      "name": "semaforo_decisiones",
+      "files": [
+        {
+          "type": "INFORMATIVE",
+          "name": "Ficha - El semáforo de las decisiones.pdf"
+        },
+        {
+          "type": "EJEMPLO",
+          "name": "Casos de ejemplo (semáforo).pdf"
+        },
+        {
+          "type": "TARJETAS",
+          "name": "Tarjetas verde, amarilla y roja.pdf"
+        }
+      ]
+    },
+    {
+      "type": "FISICO",
+      "name": "detectives_verdad",
+      "files": [
+        {
+          "type": "INFORMATIVE",
+          "name": "Ficha - Detectives de la verdad.pdf"
+        },
+        {
+          "type": "EJEMPLO",
+          "name": "Pistas del caso de inventario.pdf"
+        }
+      ]
+    },
+    {
+      "type": "FISICO",
+      "name": "relevo_compromisos",
+      "files": [
+        {
+          "type": "INFORMATIVE",
+          "name": "Ficha - Relevo de compromisos.pdf"
+        },
+        {
+          "type": "REGISTRO",
+          "name": "Registro de aplicación.xlsx"
+        }
+      ]
+    }
+  ]
+}

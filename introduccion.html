@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Introducción · Banco de dinámicas · DIUNSA</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = { theme: { extend: { fontFamily: { sans: ['"Nunito Sans"','sans-serif'] } } } };
+  </script>
+  <style>
+    :root {
+      --blue:#0b72d9;
+      --blue-dark:#0959ae;
+      --navy:#13335c;
+      --pill:#eef1fb;
+      --pill-active:#e7e2fb;
+      --pill-active-ink:#5a46c8;
+      --paper:#f8f8fd;
+    }
+    body { background:var(--paper); color:var(--navy); }
+    .btn { background:var(--blue); color:#fff; border-radius:9999px; transition:all .18s; }
+    .btn:hover { background:var(--blue-dark); }
+    .pill { background:var(--pill); color:var(--navy); border-radius:9999px; transition:all .18s; white-space:nowrap; }
+    .pill:hover { box-shadow:0 0 0 2px #c9d6f2 inset; }
+    .card { background:#fff; border:1px solid #e5e8f3; border-radius:1.5rem; }
+    .section-title { font-size:1.5rem; font-weight:800; line-height:1.2; }
+    @media (min-width:640px) { .section-title { font-size:1.875rem; } }
+    .kicker { font-size:.75rem; font-weight:800; letter-spacing:.08em; text-transform:uppercase; color:var(--blue); }
+    .prose p { margin-top:.75rem; color:#475569; line-height:1.75; }
+    .prose p:first-child { margin-top:0; }
+    .list-check { list-style:none; padding:0; margin:0; display:grid; gap:.65rem; }
+    .list-check li { display:flex; gap:.65rem; align-items:flex-start; color:#475569; line-height:1.65; }
+    .list-check .dot { margin-top:.2rem; height:1.35rem; width:1.35rem; flex:none; display:grid; place-items:center; border-radius:9999px; background:var(--pill-active); color:var(--pill-active-ink); font-size:.72rem; font-weight:800; }
+    .list-num { list-style:none; padding:0; margin:0; display:grid; gap:.75rem; counter-reset:item; }
+    .list-num li { counter-increment:item; display:flex; gap:.75rem; align-items:flex-start; color:#475569; line-height:1.65; }
+    .list-num li::before { content:counter(item); margin-top:.1rem; height:1.6rem; width:1.6rem; flex:none; display:grid; place-items:center; border-radius:9999px; background:var(--blue); color:#fff; font-size:.72rem; font-weight:800; }
+    .toc a { display:flex; align-items:center; gap:.6rem; padding:.65rem .85rem; border-radius:.9rem; color:var(--navy); font-weight:700; font-size:.9rem; }
+    .toc a:hover { background:var(--pill); }
+    .toc .n { width:1.7rem; height:1.7rem; display:grid; place-items:center; border-radius:9999px; background:var(--pill); color:var(--blue); font-size:.75rem; font-weight:800; flex:none; }
+    details.ficha { background:#fff; border:1px solid #e5e8f3; border-radius:1.25rem; overflow:hidden; }
+    details.ficha + details.ficha { margin-top:.85rem; }
+    details.ficha summary { cursor:pointer; list-style:none; padding:1rem 1.15rem; display:flex; gap:.85rem; align-items:flex-start; font-weight:800; }
+    details.ficha summary::-webkit-details-marker { display:none; }
+    details.ficha[open] summary { border-bottom:1px solid #e5e8f3; background:#fbfcff; }
+    .ficha-body { padding:1rem 1.15rem 1.2rem; }
+    .meta-grid { display:grid; gap:.65rem; grid-template-columns:repeat(2,minmax(0,1fr)); }
+    @media (min-width:640px) { .meta-grid { grid-template-columns:repeat(3,minmax(0,1fr)); } }
+    .meta { background:var(--pill); border-radius:1rem; padding:.75rem .9rem; }
+    .meta .k { font-size:.72rem; color:#64748b; }
+    .meta .v { font-weight:700; font-size:.9rem; margin-top:.1rem; color:var(--navy); }
+    .subhead { font-size:.95rem; font-weight:800; margin-top:1rem; margin-bottom:.45rem; color:var(--navy); }
+    .table-wrap { overflow-x:auto; border:1px solid #e5e8f3; border-radius:1.25rem; background:#fff; }
+    table { width:100%; border-collapse:separate; border-spacing:0; min-width:720px; }
+    th { text-align:left; font-size:.72rem; letter-spacing:.04em; text-transform:uppercase; color:#64748b; background:#f8faff; padding:.85rem 1rem; border-bottom:1px solid #e5e8f3; font-weight:800; }
+    td { padding:.8rem 1rem; border-bottom:1px solid #eef1f7; font-size:.9rem; color:#334155; vertical-align:top; }
+    tr:last-child td { border-bottom:0; }
+    .badge { display:inline-flex; align-items:center; gap:.35rem; padding:.2rem .65rem; border-radius:9999px; font-size:.72rem; font-weight:700; background:var(--pill); color:var(--navy); }
+    .callout { border-left:4px solid var(--blue); background:var(--pill); border-radius:0 1rem 1rem 0; padding:1rem 1.1rem; color:#475569; }
+    :focus-visible { outline:2px solid var(--blue); outline-offset:2px; }
+  </style>
+</head>
+<body class="font-sans antialiased">
+
+<header class="sticky top-0 z-40 bg-white border-b border-[#e5e8f3]">
+  <div class="max-w-6xl mx-auto px-4 py-3 flex items-center gap-3 sm:gap-6 flex-wrap">
+    <a href="index.html" class="flex items-center gap-2 shrink-0">
+      <img src="icon.png" alt="" class="h-9 w-auto" onerror="this.style.display='none'">
+      <span class="text-[28px] font-extrabold tracking-tight leading-none" style="color:var(--navy)">Diunsa</span>
+    </a>
+    <nav class="ml-auto flex items-center gap-1 text-sm font-semibold">
+      <a href="introduccion.html" class="btn px-5 py-2" aria-current="page">Introducción</a>
+      <a href="index.html" class="px-3 py-2 rounded-full hover:bg-[var(--pill)]" style="color:var(--blue)">Métodos</a>
+    </nav>
+  </div>
+</header>
+
+<main class="max-w-6xl mx-auto px-4 py-8 sm:py-10">
+  <section class="card p-6 sm:p-8 overflow-hidden relative">
+    <div class="absolute -right-10 -top-10 h-40 w-40 rounded-full" style="background:rgba(11,114,217,.08)"></div>
+    <div class="absolute right-16 top-16 h-20 w-20 rounded-full" style="background:rgba(90,70,200,.08)"></div>
+    <p class="kicker">Manual de consulta</p>
+    <h1 class="mt-2 text-3xl sm:text-4xl font-extrabold leading-tight max-w-4xl" style="color:var(--navy)">Manual de dinámicas activas para el fortalecimiento de los valores organizacionales</h1>
+    <p class="mt-3 text-slate-600 max-w-3xl leading-relaxed">Banco de actividades y guía de consulta digital para el Área de Recursos Humanos / Capacitación y Desarrollo de DIUNSA.</p>
+    <div class="mt-5 flex flex-wrap gap-2">
+      <span class="badge">📘 Guía de consulta</span>
+      <span class="badge">🏢 DIUNSA</span>
+      <span class="badge">🧭 Valores organizacionales</span>
+      <span class="badge">🎓 Práctica profesional</span>
+    </div>
+    <p class="mt-5 text-xs text-slate-500 max-w-3xl">Material de apoyo elaborado en el marco de práctica profesional de Psicología Industrial. Uso institucional sujeto a revisión del área responsable.</p>
+  </section>
+
+  <div class="mt-8 grid gap-6 lg:grid-cols-[280px,minmax(0,1fr)]">
+    <aside class="lg:sticky lg:top-24 self-start">
+      <div class="card p-4">
+        <p class="text-sm font-extrabold mb-2" style="color:var(--navy)">Contenido</p>
+        <nav class="toc grid gap-1">
+          <a href="#proposito"><span class="n">1</span><span>Propósito y objetivos</span></a>
+          <a href="#orientaciones"><span class="n">2</span><span>Orientaciones</span></a>
+          <a href="#indice"><span class="n">3</span><span>Índice de dinámicas</span></a>
+          <a href="#fichas"><span class="n">4</span><span>Fichas de dinámicas</span></a>
+          <a href="#sesion"><span class="n">5</span><span>Organización y consulta</span></a>
+          <a href="#registro"><span class="n">6</span><span>Registro y mejora</span></a>
+          <a href="#recursos"><span class="n">7</span><span>Recursos de aplicación</span></a>
+          <a href="#fundamento"><span class="n">8</span><span>Fundamento y referencias</span></a>
+        </nav>
+      </div>
+    </aside>
+
+    <div class="space-y-6">
+      <section id="proposito" class="card p-6 sm:p-7 scroll-mt-24">
+        <p class="kicker">Sección 1</p>
+        <h2 class="section-title mt-1">Propósito y objetivos</h2>
+        <div class="prose mt-4">
+          <p>Este manual facilita la búsqueda, elección y aplicación de actividades breves, participativas y lúdicas vinculadas a los valores organizacionales. Las dinámicas buscan activar la participación con retos cooperativos, movimiento opcional y situaciones de trabajo simuladas, evitando la exposición personal y la competencia humillante.</p>
+          <p><strong style="color:var(--navy)">Objetivo general.</strong> Facilitar la selección y ejecución de dinámicas relacionadas con los valores organizacionales de DIUNSA mediante un manual práctico y un banco digital de consulta.</p>
+        </div>
+        <div class="mt-5">
+          <p class="text-sm font-extrabold mb-3" style="color:var(--navy)">Objetivos específicos</p>
+          <ul class="list-check">
+            <li><span class="dot">✓</span><span>Clasificar las dinámicas por valor organizacional, duración y número de participantes para localizar opciones acordes con cada sesión.</span></li>
+            <li><span class="dot">✓</span><span>Describir los objetivos, materiales, preparación y desarrollo de cada actividad para facilitar su aplicación por parte del personal responsable.</span></li>
+            <li><span class="dot">✓</span><span>Facilitar la consulta de las actividades mediante filtros digitales, sin sustituir la organización del cronograma de capacitación.</span></li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="orientaciones" class="card p-6 sm:p-7 scroll-mt-24">
+        <p class="kicker">Sección 2</p>
+        <h2 class="section-title mt-1">Orientaciones para la aplicación</h2>
+        <ol class="list-num mt-5">
+          <li><span>Seleccionar la actividad según el valor organizacional, el espacio, el número de participantes y el tiempo disponible. Si se utiliza el banco digital, aplicar los filtros y consultar la ficha completa antes de empezar.</span></li>
+          <li><span>Preparar y probar los materiales antes del inicio; usar situaciones ficticias y no datos de colaboradores.</span></li>
+          <li><span>Explicar las reglas, dar instrucciones breves y comprobar que se entendieron.</span></li>
+          <li><span>Promover participación voluntaria; ofrecer opción de permanecer sentado o participar mediante tarjetas.</span></li>
+          <li><span>No exigir contacto físico, vendar los ojos, realizar movimientos incómodos ni revelar experiencias personales. Los retos no deben utilizarse para calificar el desempeño individual.</span></li>
+          <li><span>Reservar entre tres y cinco minutos finales para conectar el juego con conductas concretas en el trabajo.</span></li>
+          <li><span>Registrar qué funcionó, qué se debe ajustar y el tiempo real utilizado.</span></li>
+        </ol>
+      </section>
+
+      <section id="indice" class="card p-6 sm:p-7 scroll-mt-24">
+        <p class="kicker">Sección 3</p>
+        <h2 class="section-title mt-1">Índice de dinámicas</h2>
+        <p class="mt-3 text-slate-600">Resumen de las dinámicas incluidas en el manual, organizadas por valor, duración y número de participantes.</p>
+        <div class="table-wrap mt-5">
+          <table>
+            <thead>
+              <tr>
+                <th>Dinámica</th>
+                <th>Valor</th>
+                <th>Duración</th>
+                <th>Personas</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td class="font-semibold" style="color:var(--navy)">El semáforo de las decisiones</td><td>Honestidad</td><td>20 min</td><td>8–35</td></tr>
+              <tr><td class="font-semibold" style="color:var(--navy)">Detectives de la verdad</td><td>Honestidad</td><td>20 min</td><td>6–30</td></tr>
+              <tr><td class="font-semibold" style="color:var(--navy)">Relevo de compromisos</td><td>Responsabilidad</td><td>25 min</td><td>8–30</td></tr>
+              <tr><td class="font-semibold" style="color:var(--navy)">La torre de los acuerdos</td><td>Responsabilidad</td><td>25 min</td><td>6–30</td></tr>
+              <tr><td class="font-semibold" style="color:var(--navy)">Misión: fortalezas ocultas</td><td>Liderazgo</td><td>25 min</td><td>6–30</td></tr>
+              <tr><td class="font-semibold" style="color:var(--navy)">El líder cambia</td><td>Liderazgo</td><td>25 min</td><td>6–30</td></tr>
+              <tr><td class="font-semibold" style="color:var(--navy)">Dibujo a ciegas: reto relámpago</td><td>Excelencia Operativa</td><td>20 min</td><td>6–30</td></tr>
+              <tr><td class="font-semibold" style="color:var(--navy)">La ruta sin errores</td><td>Excelencia Operativa</td><td>25 min</td><td>8–36</td></tr>
+              <tr><td class="font-semibold" style="color:var(--navy)">El nudo de las instrucciones</td><td>Trabajo en Equipo y compromiso</td><td>20 min</td><td>8–32</td></tr>
+              <tr><td class="font-semibold" style="color:var(--navy)">Construcción contrarreloj</td><td>Trabajo en Equipo y compromiso</td><td>25 min</td><td>6–36</td></tr>
+              <tr><td class="font-semibold" style="color:var(--navy)">Ideas en 60 segundos</td><td>Innovación</td><td>20 min</td><td>6–30</td></tr>
+              <tr><td class="font-semibold" style="color:var(--navy)">Objeto imposible, solución posible</td><td>Innovación</td><td>20 min</td><td>6–30</td></tr>
+              <tr><td class="font-semibold" style="color:var(--navy)">Estaciones del respeto</td><td>Trato Justo y responsable a nuestros colaboradores</td><td>25 min</td><td>8–40</td></tr>
+              <tr><td class="font-semibold" style="color:var(--navy)">Cambia de zapatos: escenas breves</td><td>Trato Justo y responsable a nuestros colaboradores</td><td>25 min</td><td>6–30</td></tr>
+              <tr><td class="font-semibold" style="color:var(--navy)">Mapa de impacto en movimiento</td><td>Responsabilidad Social con nuestras comunidades, colaboradores y sus familias</td><td>25 min</td><td>8–36</td></tr>
+              <tr><td class="font-semibold" style="color:var(--navy)">Cadena de buenas acciones</td><td>Responsabilidad Social con nuestras comunidades, colaboradores y sus familias</td><td>20 min</td><td>6–40</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="fichas" class="card p-6 sm:p-7 scroll-mt-24">
+        <p class="kicker">Sección 4</p>
+        <h2 class="section-title mt-1">Fichas de dinámicas</h2>
+        <p class="mt-3 text-slate-600">Consulta el detalle de cada actividad. Abre una ficha para ver su objetivo, materiales, desarrollo, reflexión y modalidad alternativa.</p>
+
+        <div class="mt-5">
+          <details class="ficha">
+            <summary><span class="grid h-9 w-9 place-items-center rounded-xl text-lg shrink-0" style="background:var(--pill)">⚖️</span><div><div>4.1 El semáforo de las decisiones</div><div class="text-xs font-semibold text-slate-500 mt-0.5">Honestidad · 20 min · 8–35 personas</div></div></summary>
+            <div class="ficha-body">
+              <div class="meta-grid">
+                <div class="meta"><div class="k">Valor</div><div class="v">Honestidad</div></div>
+                <div class="meta"><div class="k">Duración</div><div class="v">20 minutos</div></div>
+                <div class="meta"><div class="k">Participantes</div><div class="v">8 a 35 personas</div></div>
+              </div>
+              <p class="subhead">Objetivo</p><p class="text-slate-600 leading-relaxed">Practicar decisiones transparentes ante situaciones laborales ficticias.</p>
+              <p class="subhead">Materiales</p><p class="text-slate-600 leading-relaxed">Tarjetas verdes, amarillas y rojas; tarjetas de casos; cronómetro.</p>
+              <p class="subhead">Preparación</p><p class="text-slate-600 leading-relaxed">Preparar cuatro casos breves sobre devoluciones, información de productos o errores de registro.</p>
+              <p class="subhead">Desarrollo de la actividad</p><p class="text-slate-600 leading-relaxed">Se organizan equipos y se identifican tres zonas con los colores del semáforo. El facilitador presenta una situación laboral ficticia junto con tres posibles respuestas. Cada equipo se dirige a la zona que represente su decisión: verde si la considera adecuada, amarilla si requiere revisión o roja si resulta inadecuada. A continuación, dispone de 30 segundos para justificar su elección y puede cambiar de posición después de escuchar a los demás. La actividad concluye con la construcción de una respuesta honesta y aplicable al trabajo.</p>
+              <p class="subhead">Preguntas de reflexión</p>
+              <ul class="list-check"><li><span class="dot">?</span><span>¿Qué dato no deberíamos ocultar al cliente?</span></li><li><span class="dot">?</span><span>¿Qué hacemos cuando reconocemos un error?</span></li></ul>
+              <p class="subhead">Cierre</p><div class="callout">La honestidad requiere reconocer hechos y actuar con transparencia.</div>
+              <p class="subhead">Fundamento metodológico</p><p class="text-slate-600 leading-relaxed">Se basa en el análisis de dilemas éticos y la discusión de alternativas de respuesta. La elección mediante colores incorpora participación activa y permite comparar decisiones ante casos laborales ficticios.</p>
+              <p class="subhead">Modalidad alternativa</p><p class="text-slate-600 leading-relaxed">Cuando el espacio sea reducido, cada equipo puede levantar una tarjeta verde, amarilla o roja desde su lugar.</p>
+            </div>
+          </details>
+
+          <details class="ficha">
+            <summary><span class="grid h-9 w-9 place-items-center rounded-xl text-lg shrink-0" style="background:var(--pill)">⚖️</span><div><div>4.2 Detectives de la verdad</div><div class="text-xs font-semibold text-slate-500 mt-0.5">Honestidad · 20 min · 6–30 personas</div></div></summary>
+            <div class="ficha-body">
+              <div class="meta-grid"><div class="meta"><div class="k">Valor</div><div class="v">Honestidad</div></div><div class="meta"><div class="k">Duración</div><div class="v">20 minutos</div></div><div class="meta"><div class="k">Participantes</div><div class="v">6 a 30 personas</div></div></div>
+              <p class="subhead">Objetivo</p><p class="text-slate-600 leading-relaxed">Reconocer información verificable y evitar conclusiones apresuradas.</p>
+              <p class="subhead">Materiales</p><p class="text-slate-600 leading-relaxed">Sobres con pistas ficticias; hojas; lápices.</p>
+              <p class="subhead">Preparación</p><p class="text-slate-600 leading-relaxed">Crear un caso ficticio sobre una diferencia de inventario con pistas suficientes e irrelevantes.</p>
+              <p class="subhead">Desarrollo de la actividad</p><p class="text-slate-600 leading-relaxed">Se forman equipos de tres a cinco integrantes y se entrega a cada uno un sobre con pistas sobre un caso ficticio. Los participantes clasifican la información en hechos, suposiciones y datos pendientes. Luego, un representante coloca las conclusiones del equipo en las columnas correspondientes del pizarrón. Los grupos intercambian sus sobres para identificar posibles inferencias sin respaldo. Al terminar, acuerdan cómo verificar la información antes de comunicar una conclusión.</p>
+              <p class="subhead">Preguntas de reflexión</p><ul class="list-check"><li><span class="dot">?</span><span>¿Qué sucede si tratamos una suposición como un hecho?</span></li><li><span class="dot">?</span><span>¿Cómo comunicamos algo que aún no sabemos?</span></li></ul>
+              <p class="subhead">Cierre</p><div class="callout">Ser honestos también implica comprobar antes de afirmar.</div>
+              <p class="subhead">Fundamento metodológico</p><p class="text-slate-600 leading-relaxed">Integra el análisis de casos con la clasificación de información en hechos, suposiciones y datos pendientes. El juego de detectives permite practicar la verificación de información antes de comunicar conclusiones.</p>
+              <p class="subhead">Modalidad alternativa</p><p class="text-slate-600 leading-relaxed">Las pistas pueden distribuirse en una hoja por equipo, sin desplazamientos ni uso de pizarrón.</p>
+            </div>
+          </details>
+
+          <details class="ficha">
+            <summary><span class="grid h-9 w-9 place-items-center rounded-xl text-lg shrink-0" style="background:var(--pill)">📌</span><div><div>4.3 Relevo de compromisos</div><div class="text-xs font-semibold text-slate-500 mt-0.5">Responsabilidad · 25 min · 8–30 personas</div></div></summary>
+            <div class="ficha-body">
+              <div class="meta-grid"><div class="meta"><div class="k">Valor</div><div class="v">Responsabilidad</div></div><div class="meta"><div class="k">Duración</div><div class="v">25 minutos</div></div><div class="meta"><div class="k">Participantes</div><div class="v">8 a 30 personas</div></div></div>
+              <p class="subhead">Objetivo</p><p class="text-slate-600 leading-relaxed">Relacionar las responsabilidades individuales con el cumplimiento de una meta colectiva.</p>
+              <p class="subhead">Materiales</p><p class="text-slate-600 leading-relaxed">Tarjetas de tareas; cinta; cronómetro; rotafolio.</p>
+              <p class="subhead">Preparación</p><p class="text-slate-600 leading-relaxed">Preparar tarjetas de etapas de una tarea laboral sencilla y una meta común.</p>
+              <p class="subhead">Desarrollo de la actividad</p><p class="text-slate-600 leading-relaxed">Se divide el grupo en equipos y se colocan, a cierta distancia, tarjetas que representan las etapas de una tarea. Por turnos, cada integrante recoge una tarjeta y regresa con su equipo. Cuando reúnen todas las tarjetas, organizan la secuencia y asignan responsables. El facilitador incorpora una situación imprevista y concede dos minutos para reorganizar el trabajo. Finalmente, cada grupo identifica un compromiso concreto que favorezca el cumplimiento de la meta.</p>
+              <p class="subhead">Preguntas de reflexión</p><ul class="list-check"><li><span class="dot">?</span><span>¿Qué pasa cuando una tarea queda sin responsable?</span></li><li><span class="dot">?</span><span>¿Cómo avisamos oportunamente sobre un retraso?</span></li></ul>
+              <p class="subhead">Cierre</p><div class="callout">La responsabilidad se concreta en tareas, plazos y comunicación.</div>
+              <p class="subhead">Fundamento metodológico</p><p class="text-slate-600 leading-relaxed">Combina un relevo cooperativo con la organización participativa de tareas. El reto permite observar cómo la asignación de responsabilidades influye en el cumplimiento de una meta compartida.</p>
+              <p class="subhead">Modalidad alternativa</p><p class="text-slate-600 leading-relaxed">Las tarjetas pueden colocarse en el centro de cada mesa y repartirse por turnos, sin carreras.</p>
+            </div>
+          </details>
+
+          <details class="ficha">
+            <summary><span class="grid h-9 w-9 place-items-center rounded-xl text-lg shrink-0" style="background:var(--pill)">📌</span><div><div>4.4 La torre de los acuerdos</div><div class="text-xs font-semibold text-slate-500 mt-0.5">Responsabilidad · 25 min · 6–30 personas</div></div></summary>
+            <div class="ficha-body">
+              <div class="meta-grid"><div class="meta"><div class="k">Valor</div><div class="v">Responsabilidad</div></div><div class="meta"><div class="k">Duración</div><div class="v">25 minutos</div></div><div class="meta"><div class="k">Participantes</div><div class="v">6 a 30 personas</div></div></div>
+              <p class="subhead">Objetivo</p><p class="text-slate-600 leading-relaxed">Practicar el cumplimiento de acuerdos y la adaptación ante cambios.</p>
+              <p class="subhead">Materiales</p><p class="text-slate-600 leading-relaxed">Vasos de papel o bloques; fichas con reglas; cronómetro.</p>
+              <p class="subhead">Preparación</p><p class="text-slate-600 leading-relaxed">Preparar materiales equivalentes por equipo y reglas sencillas de construcción.</p>
+              <p class="subhead">Desarrollo de la actividad</p><p class="text-slate-600 leading-relaxed">Se forman equipos de cuatro a seis personas y se plantea el reto de construir una torre estable en cuatro minutos. Antes de manipular los materiales, cada equipo establece tres acuerdos de colaboración y distribuye responsabilidades. A mitad de la construcción, el facilitador modifica una condición del reto para que los participantes ajusten su estrategia. Al concluir, se comparan los resultados y se analiza qué acuerdos se cumplieron y cómo contribuyeron al trabajo conjunto.</p>
+              <p class="subhead">Preguntas de reflexión</p><ul class="list-check"><li><span class="dot">?</span><span>¿Qué regla facilitó trabajar?</span></li><li><span class="dot">?</span><span>¿Cómo reaccionó el equipo ante el cambio?</span></li></ul>
+              <p class="subhead">Cierre</p><div class="callout">Cumplir acuerdos facilita la confianza y la organización.</div>
+              <p class="subhead">Fundamento metodológico</p><p class="text-slate-600 leading-relaxed">Utiliza un reto de construcción cooperativa para poner en práctica acuerdos, distribución de funciones y adaptación ante cambios en las condiciones de trabajo.</p>
+              <p class="subhead">Modalidad alternativa</p><p class="text-slate-600 leading-relaxed">La torre puede construirse sobre una mesa, con roles de coordinación, montaje y observación.</p>
+            </div>
+          </details>
+
+          <details class="ficha">
+            <summary><span class="grid h-9 w-9 place-items-center rounded-xl text-lg shrink-0" style="background:var(--pill)">🧭</span><div><div>4.5 Misión: fortalezas ocultas</div><div class="text-xs font-semibold text-slate-500 mt-0.5">Liderazgo · 25 min · 6–30 personas</div></div></summary>
+            <div class="ficha-body">
+              <div class="meta-grid"><div class="meta"><div class="k">Valor</div><div class="v">Liderazgo</div></div><div class="meta"><div class="k">Duración</div><div class="v">25 minutos</div></div><div class="meta"><div class="k">Participantes</div><div class="v">6 a 30 personas</div></div></div>
+              <p class="subhead">Objetivo</p><p class="text-slate-600 leading-relaxed">Reconocer capacidades de los compañeros y distribuir funciones de forma pertinente.</p>
+              <p class="subhead">Materiales</p><p class="text-slate-600 leading-relaxed">Tarjetas de habilidades; sobres de misión; marcadores.</p>
+              <p class="subhead">Preparación</p><p class="text-slate-600 leading-relaxed">Preparar retos ficticios: atención simultánea, evento interno o recepción de mercadería.</p>
+              <p class="subhead">Desarrollo de la actividad</p><p class="text-slate-600 leading-relaxed">Cada equipo recibe un sobre con una misión laboral ficticia. Los participantes seleccionan tarjetas de fortalezas y explican cómo podrían contribuir a resolver el reto. Durante dos minutos distribuyen funciones y preparan una estrategia. Después, un equipo vecino introduce un cambio inesperado que obliga a revisar el plan. Al finalizar, los participantes identifican las acciones de liderazgo que facilitaron la participación de todos.</p>
+              <p class="subhead">Preguntas de reflexión</p><ul class="list-check"><li><span class="dot">?</span><span>¿Quién ayudó a escuchar ideas distintas?</span></li><li><span class="dot">?</span><span>¿Cómo se aprovecharon fortalezas menos visibles?</span></li></ul>
+              <p class="subhead">Cierre</p><div class="callout">Liderar también significa identificar y facilitar las capacidades del equipo.</div>
+              <p class="subhead">Fundamento metodológico</p><p class="text-slate-600 leading-relaxed">Integra la identificación de fortalezas y la resolución colaborativa de problemas. El reto plantea la asignación de funciones de acuerdo con las capacidades y necesidades del equipo.</p>
+              <p class="subhead">Modalidad alternativa</p><p class="text-slate-600 leading-relaxed">La misión puede resolverse mediante tarjetas y diálogo, sin dramatizaciones ni desplazamientos.</p>
+            </div>
+          </details>
+
+          <details class="ficha">
+            <summary><span class="grid h-9 w-9 place-items-center rounded-xl text-lg shrink-0" style="background:var(--pill)">🧭</span><div><div>4.6 El líder cambia</div><div class="text-xs font-semibold text-slate-500 mt-0.5">Liderazgo · 25 min · 6–30 personas</div></div></summary>
+            <div class="ficha-body">
+              <div class="meta-grid"><div class="meta"><div class="k">Valor</div><div class="v">Liderazgo</div></div><div class="meta"><div class="k">Duración</div><div class="v">25 minutos</div></div><div class="meta"><div class="k">Participantes</div><div class="v">6 a 30 personas</div></div></div>
+              <p class="subhead">Objetivo</p><p class="text-slate-600 leading-relaxed">Practicar comunicación, escucha y liderazgo situacional.</p>
+              <p class="subhead">Materiales</p><p class="text-slate-600 leading-relaxed">Tarjetas de instrucciones; figuras geométricas; cronómetro.</p>
+              <p class="subhead">Preparación</p><p class="text-slate-600 leading-relaxed">Preparar un reto de ordenar figuras con reglas cambiantes.</p>
+              <p class="subhead">Desarrollo de la actividad</p><p class="text-slate-600 leading-relaxed">Se organizan grupos pequeños y se designa una persona para coordinar la primera ronda. Cada equipo recibe un reto que consiste en ordenar figuras siguiendo determinadas instrucciones. Cada tres minutos cambia la persona coordinadora y se incorpora una nueva condición. Durante el ejercicio se observa cómo se comunican las indicaciones y se consideran las propuestas de los integrantes. La actividad finaliza con una breve retroalimentación sobre las formas de liderazgo empleadas.</p>
+              <p class="subhead">Preguntas de reflexión</p><ul class="list-check"><li><span class="dot">?</span><span>¿Qué estilo ayudó cuando el tiempo era corto?</span></li><li><span class="dot">?</span><span>¿Qué hizo quien coordinó para escuchar al grupo?</span></li></ul>
+              <p class="subhead">Cierre</p><div class="callout">Un liderazgo efectivo adapta su comunicación y promueve participación.</div>
+              <p class="subhead">Fundamento metodológico</p><p class="text-slate-600 leading-relaxed">Emplea la rotación de roles y la simulación de situaciones para experimentar distintas formas de dirigir, escuchar y coordinar a un equipo.</p>
+              <p class="subhead">Modalidad alternativa</p><p class="text-slate-600 leading-relaxed">El cambio de coordinación puede realizarse verbalmente, mientras los integrantes permanecen sentados.</p>
+            </div>
+          </details>
+
+          <details class="ficha">
+            <summary><span class="grid h-9 w-9 place-items-center rounded-xl text-lg shrink-0" style="background:var(--pill)">⚙️</span><div><div>4.7 Dibujo a ciegas: reto relámpago</div><div class="text-xs font-semibold text-slate-500 mt-0.5">Excelencia Operativa · 20 min · 6–30 personas</div></div></summary>
+            <div class="ficha-body">
+              <div class="meta-grid"><div class="meta"><div class="k">Valor</div><div class="v">Excelencia Operativa</div></div><div class="meta"><div class="k">Duración</div><div class="v">20 minutos</div></div><div class="meta"><div class="k">Participantes</div><div class="v">6 a 30 personas</div></div></div>
+              <p class="subhead">Objetivo</p><p class="text-slate-600 leading-relaxed">Entrenar instrucciones claras y verificación de comprensión.</p>
+              <p class="subhead">Materiales</p><p class="text-slate-600 leading-relaxed">Hojas; lápices; láminas geométricas sencillas; cronómetro.</p>
+              <p class="subhead">Preparación</p><p class="text-slate-600 leading-relaxed">Preparar tres modelos geométricos de dificultad progresiva.</p>
+              <p class="subhead">Desarrollo de la actividad</p><p class="text-slate-600 leading-relaxed">Se forman parejas y se ubican espalda con espalda, sin contacto físico. Una persona describe una figura durante dos minutos sin mostrarla, mientras su compañero intenta dibujarla. En la segunda ronda se permiten preguntas para confirmar las instrucciones. Después, intercambian funciones y realizan el ejercicio con otra figura. Al comparar los dibujos, los participantes identifican prácticas de comunicación que ayudan a reducir errores.</p>
+              <p class="subhead">Preguntas de reflexión</p><ul class="list-check"><li><span class="dot">?</span><span>¿Qué pregunta evitó más errores?</span></li><li><span class="dot">?</span><span>¿Qué instrucciones fueron ambiguas?</span></li></ul>
+              <p class="subhead">Cierre</p><div class="callout">La precisión mejora cuando se comprueba lo entendido.</div>
+              <p class="subhead">Fundamento metodológico</p><p class="text-slate-600 leading-relaxed">Parte de los ejercicios de comunicación mediante dibujo guiado por instrucciones verbales. La comparación de resultados facilita identificar errores de interpretación y oportunidades de mejora.</p>
+              <p class="subhead">Modalidad alternativa</p><p class="text-slate-600 leading-relaxed">Quienes lo requieran pueden trabajar frente a frente con una barrera visual en lugar de sentarse espalda con espalda.</p>
+            </div>
+          </details>
+
+          <details class="ficha">
+            <summary><span class="grid h-9 w-9 place-items-center rounded-xl text-lg shrink-0" style="background:var(--pill)">⚙️</span><div><div>4.8 La ruta sin errores</div><div class="text-xs font-semibold text-slate-500 mt-0.5">Excelencia Operativa · 25 min · 8–36 personas</div></div></summary>
+            <div class="ficha-body">
+              <div class="meta-grid"><div class="meta"><div class="k">Valor</div><div class="v">Excelencia Operativa</div></div><div class="meta"><div class="k">Duración</div><div class="v">25 minutos</div></div><div class="meta"><div class="k">Participantes</div><div class="v">8 a 36 personas</div></div></div>
+              <p class="subhead">Objetivo</p><p class="text-slate-600 leading-relaxed">Identificar fallos, controles y mejoras en un proceso cotidiano.</p>
+              <p class="subhead">Materiales</p><p class="text-slate-600 leading-relaxed">Tarjetas de pasos; tarjetas de error; cinta; cronómetro.</p>
+              <p class="subhead">Preparación</p><p class="text-slate-600 leading-relaxed">Preparar un flujo ficticio de atención a un cliente o recepción de productos.</p>
+              <p class="subhead">Desarrollo de la actividad</p><p class="text-slate-600 leading-relaxed">El facilitador coloca sobre una mesa tarjetas que contienen las etapas desordenadas de un proceso laboral ficticio. Los equipos compiten de forma amistosa para organizarlas en una secuencia lógica. Luego reciben una tarjeta con un error que deberán prevenir mediante un punto de control. Cada grupo explica su solución en un minuto. Para cerrar, se identifica una práctica de revisión que pueda aplicarse a las tareas cotidianas.</p>
+              <p class="subhead">Preguntas de reflexión</p><ul class="list-check"><li><span class="dot">?</span><span>¿Dónde aparecía el mayor riesgo de error?</span></li><li><span class="dot">?</span><span>¿Qué control sería sencillo de mantener?</span></li></ul>
+              <p class="subhead">Cierre</p><div class="callout">La excelencia operativa se construye con procesos claros y revisión oportuna.</div>
+              <p class="subhead">Fundamento metodológico</p><p class="text-slate-600 leading-relaxed">Utiliza la secuenciación de procesos y la solución colaborativa de problemas para analizar tareas, detectar fallas y establecer acciones correctivas.</p>
+              <p class="subhead">Modalidad alternativa</p><p class="text-slate-600 leading-relaxed">Las figuras pueden dibujarse o representarse con tarjetas sobre la mesa, sin cuerdas ni movimiento.</p>
+            </div>
+          </details>
+
+          <details class="ficha">
+            <summary><span class="grid h-9 w-9 place-items-center rounded-xl text-lg shrink-0" style="background:var(--pill)">🤝</span><div><div>4.9 El nudo de las instrucciones</div><div class="text-xs font-semibold text-slate-500 mt-0.5">Trabajo en Equipo y compromiso · 20 min · 8–32 personas</div></div></summary>
+            <div class="ficha-body">
+              <div class="meta-grid"><div class="meta"><div class="k">Valor</div><div class="v">Trabajo en Equipo y compromiso</div></div><div class="meta"><div class="k">Duración</div><div class="v">20 minutos</div></div><div class="meta"><div class="k">Participantes</div><div class="v">8 a 32 personas</div></div></div>
+              <p class="subhead">Objetivo</p><p class="text-slate-600 leading-relaxed">Practicar coordinación y comunicación sin contacto físico obligatorio.</p>
+              <p class="subhead">Materiales</p><p class="text-slate-600 leading-relaxed">Cuerdas de colores o tarjetas con símbolos; espacio despejado.</p>
+              <p class="subhead">Preparación</p><p class="text-slate-600 leading-relaxed">Disponer una secuencia de símbolos o cuerdas sobre una mesa por equipo.</p>
+              <p class="subhead">Desarrollo de la actividad</p><p class="text-slate-600 leading-relaxed">Se forman equipos de cuatro a ocho personas y se distribuyen instrucciones parciales entre sus integrantes, de modo que nadie conozca por sí solo la solución. Con esa información, deben ordenar las tarjetas o cuerdas hasta completar un patrón. En una segunda ronda pueden hacer preguntas y compartir libremente lo que saben. Al comparar los resultados de ambas rondas, el grupo analiza la importancia de la comunicación y la cooperación.</p>
+              <p class="subhead">Preguntas de reflexión</p><ul class="list-check"><li><span class="dot">?</span><span>¿Qué ocurrió cuando la información estuvo fragmentada?</span></li><li><span class="dot">?</span><span>¿Cómo mejoró la coordinación?</span></li></ul>
+              <p class="subhead">Cierre</p><div class="callout">La colaboración exige compartir información y asumir un objetivo común.</div>
+              <p class="subhead">Fundamento metodológico</p><p class="text-slate-600 leading-relaxed">Adapta los retos de coordinación grupal a un rompecabezas cooperativo sin contacto físico. La actividad exige intercambiar información, negociar decisiones y alcanzar un resultado común.</p>
+              <p class="subhead">Modalidad alternativa</p><p class="text-slate-600 leading-relaxed">El equipo puede organizar su secuencia con tarjetas en una mesa en lugar de trasladarse entre puntos.</p>
+            </div>
+          </details>
+
+          <details class="ficha">
+            <summary><span class="grid h-9 w-9 place-items-center rounded-xl text-lg shrink-0" style="background:var(--pill)">🤝</span><div><div>4.10 Construcción contrarreloj</div><div class="text-xs font-semibold text-slate-500 mt-0.5">Trabajo en Equipo y compromiso · 25 min · 6–36 personas</div></div></summary>
+            <div class="ficha-body">
+              <div class="meta-grid"><div class="meta"><div class="k">Valor</div><div class="v">Trabajo en Equipo y compromiso</div></div><div class="meta"><div class="k">Duración</div><div class="v">25 minutos</div></div><div class="meta"><div class="k">Participantes</div><div class="v">6 a 36 personas</div></div></div>
+              <p class="subhead">Objetivo</p><p class="text-slate-600 leading-relaxed">Coordinar recursos, funciones y apoyo mutuo ante un reto.</p>
+              <p class="subhead">Materiales</p><p class="text-slate-600 leading-relaxed">Papel reciclado; cinta; vasos; cronómetro.</p>
+              <p class="subhead">Preparación</p><p class="text-slate-600 leading-relaxed">Preparar paquetes iguales de materiales, sin objetos punzantes.</p>
+              <p class="subhead">Desarrollo de la actividad</p><p class="text-slate-600 leading-relaxed">Se organizan equipos pequeños y se plantea el desafío de construir un puente capaz de sostener un vaso vacío. Primero disponen de dos minutos para planificar sin tocar los materiales y luego de seis minutos para construirlo, con las funciones previamente distribuidas. A mitad del reto, el facilitador modifica una condición y concede tres minutos para realizar ajustes. El cierre se centra en la estabilidad de la estructura, la coordinación del equipo y los aprendizajes obtenidos, sin premiar únicamente la rapidez.</p>
+              <p class="subhead">Preguntas de reflexión</p><ul class="list-check"><li><span class="dot">?</span><span>¿Cómo se distribuyeron las tareas?</span></li><li><span class="dot">?</span><span>¿Qué hicieron cuando una idea no funcionó?</span></li></ul>
+              <p class="subhead">Cierre</p><div class="callout">El compromiso se observa en la colaboración y la adaptación, no únicamente en ganar.</div>
+              <p class="subhead">Fundamento metodológico</p><p class="text-slate-600 leading-relaxed">Se fundamenta en los desafíos de construcción cooperativa, que permiten practicar la coordinación, la distribución de funciones y la respuesta conjunta ante restricciones.</p>
+              <p class="subhead">Modalidad alternativa</p><p class="text-slate-600 leading-relaxed">El puente puede montarse a nivel de mesa y cada participante asumir una función accesible.</p>
+            </div>
+          </details>
+
+          <details class="ficha">
+            <summary><span class="grid h-9 w-9 place-items-center rounded-xl text-lg shrink-0" style="background:var(--pill)">💡</span><div><div>4.11 Ideas en 60 segundos</div><div class="text-xs font-semibold text-slate-500 mt-0.5">Innovación · 20 min · 6–30 personas</div></div></summary>
+            <div class="ficha-body">
+              <div class="meta-grid"><div class="meta"><div class="k">Valor</div><div class="v">Innovación</div></div><div class="meta"><div class="k">Duración</div><div class="v">20 minutos</div></div><div class="meta"><div class="k">Participantes</div><div class="v">6 a 30 personas</div></div></div>
+              <p class="subhead">Objetivo</p><p class="text-slate-600 leading-relaxed">Generar distintas soluciones antes de escoger una.</p>
+              <p class="subhead">Materiales</p><p class="text-slate-600 leading-relaxed">Tarjetas de retos; notas adhesivas; marcadores; cronómetro.</p>
+              <p class="subhead">Preparación</p><p class="text-slate-600 leading-relaxed">Seleccionar problemas cotidianos no sensibles de capacitación o atención.</p>
+              <p class="subhead">Desarrollo de la actividad</p><p class="text-slate-600 leading-relaxed">Cada equipo recibe un reto relacionado con una situación laboral simulada. Durante 60 segundos, los integrantes escriben individualmente tantas ideas como puedan, sin evaluarlas. Luego intercambian las tarjetas para ampliar o mejorar las propuestas de sus compañeros. Mediante adhesivos, el grupo selecciona las alternativas más originales y viables. Finalmente, presenta una opción y define el primer paso necesario para ponerla a prueba.</p>
+              <p class="subhead">Preguntas de reflexión</p><ul class="list-check"><li><span class="dot">?</span><span>¿Qué cambió al escuchar nuevas ideas?</span></li><li><span class="dot">?</span><span>¿Cómo comprobaríamos que la solución sirve?</span></li></ul>
+              <p class="subhead">Cierre</p><div class="callout">Innovar es proponer, seleccionar y poner a prueba mejoras.</div>
+              <p class="subhead">Fundamento metodológico</p><p class="text-slate-600 leading-relaxed">Aplica la lluvia de ideas y la generación de alternativas para explorar mejoras en situaciones laborales simuladas, antes de seleccionar una opción viable.</p>
+              <p class="subhead">Modalidad alternativa</p><p class="text-slate-600 leading-relaxed">Las ideas pueden compartirse oralmente o mediante tarjetas, de acuerdo con las posibilidades del grupo.</p>
+            </div>
+          </details>
+
+          <details class="ficha">
+            <summary><span class="grid h-9 w-9 place-items-center rounded-xl text-lg shrink-0" style="background:var(--pill)">💡</span><div><div>4.12 Objeto imposible, solución posible</div><div class="text-xs font-semibold text-slate-500 mt-0.5">Innovación · 20 min · 6–30 personas</div></div></summary>
+            <div class="ficha-body">
+              <div class="meta-grid"><div class="meta"><div class="k">Valor</div><div class="v">Innovación</div></div><div class="meta"><div class="k">Duración</div><div class="v">20 minutos</div></div><div class="meta"><div class="k">Participantes</div><div class="v">6 a 30 personas</div></div></div>
+              <p class="subhead">Objetivo</p><p class="text-slate-600 leading-relaxed">Estimular creatividad y flexibilidad ante limitaciones.</p>
+              <p class="subhead">Materiales</p><p class="text-slate-600 leading-relaxed">Objetos cotidianos seguros; tarjetas de restricciones; hojas.</p>
+              <p class="subhead">Preparación</p><p class="text-slate-600 leading-relaxed">Seleccionar objetos limpios y seguros, y restricciones ficticias.</p>
+              <p class="subhead">Desarrollo de la actividad</p><p class="text-slate-600 leading-relaxed">Se entrega a cada equipo un objeto de uso cotidiano y se solicita que proponga cinco formas distintas de utilizarlo en dos minutos. Después, el facilitador presenta una restricción inesperada que deberán considerar para resolver una situación laboral ficticia. Los equipos diseñan una alternativa y disponen de 45 segundos para explicarla. La reflexión final compara la originalidad de las respuestas con su utilidad y posibilidad de aplicación.</p>
+              <p class="subhead">Preguntas de reflexión</p><ul class="list-check"><li><span class="dot">?</span><span>¿Qué restricción nos hizo pensar diferente?</span></li><li><span class="dot">?</span><span>¿Cómo equilibramos creatividad y utilidad?</span></li></ul>
+              <p class="subhead">Cierre</p><div class="callout">La creatividad gana valor cuando responde a necesidades reales.</div>
+              <p class="subhead">Fundamento metodológico</p><p class="text-slate-600 leading-relaxed">Emplea la generación de usos alternativos y la resolución creativa de retos con restricciones. La actividad promueve soluciones novedosas que también sean útiles y viables.</p>
+              <p class="subhead">Modalidad alternativa</p><p class="text-slate-600 leading-relaxed">Los objetos pueden mostrarse mediante imágenes y las propuestas elaborarse desde el asiento.</p>
+            </div>
+          </details>
+
+          <details class="ficha">
+            <summary><span class="grid h-9 w-9 place-items-center rounded-xl text-lg shrink-0" style="background:var(--pill)">🫶</span><div><div>4.13 Estaciones del respeto</div><div class="text-xs font-semibold text-slate-500 mt-0.5">Trato Justo y responsable a nuestros colaboradores · 25 min · 8–40 personas</div></div></summary>
+            <div class="ficha-body">
+              <div class="meta-grid"><div class="meta"><div class="k">Valor</div><div class="v">Trato Justo y responsable a nuestros colaboradores</div></div><div class="meta"><div class="k">Duración</div><div class="v">25 minutos</div></div><div class="meta"><div class="k">Participantes</div><div class="v">8 a 40 personas</div></div></div>
+              <p class="subhead">Objetivo</p><p class="text-slate-600 leading-relaxed">Reconocer conductas respetuosas y respuestas justas en situaciones laborales.</p>
+              <p class="subhead">Materiales</p><p class="text-slate-600 leading-relaxed">Cuatro carteles de estación; tarjetas de casos; cronómetro.</p>
+              <p class="subhead">Preparación</p><p class="text-slate-600 leading-relaxed">Preparar estaciones sobre escucha, distribución de tareas, retroalimentación y desacuerdos.</p>
+              <p class="subhead">Desarrollo de la actividad</p><p class="text-slate-600 leading-relaxed">Se forman cuatro equipos y se asigna a cada uno una estación inicial. En cada estación se presenta un caso relacionado con escucha, distribución de tareas, retroalimentación o desacuerdos. Los participantes disponen de tres minutos para formular una respuesta justa y, a la señal, avanzan a la siguiente estación para mejorar la propuesta anterior. Al completar el recorrido, el grupo revisa las soluciones e identifica tres conductas concretas de trato respetuoso.</p>
+              <p class="subhead">Preguntas de reflexión</p><ul class="list-check"><li><span class="dot">?</span><span>¿Cómo evitamos favoritismos?</span></li><li><span class="dot">?</span><span>¿Qué significa escuchar sin descalificar?</span></li></ul>
+              <p class="subhead">Cierre</p><div class="callout">El trato justo se expresa en decisiones y relaciones cotidianas.</div>
+              <p class="subhead">Fundamento metodológico</p><p class="text-slate-600 leading-relaxed">Combina estaciones de trabajo y análisis de casos para examinar distintas formas de actuar con respeto, equidad y responsabilidad en el entorno laboral.</p>
+              <p class="subhead">Modalidad alternativa</p><p class="text-slate-600 leading-relaxed">En espacios pequeños, las tarjetas de las estaciones circulan entre las mesas en lugar de desplazar a los equipos.</p>
+            </div>
+          </details>
+
+          <details class="ficha">
+            <summary><span class="grid h-9 w-9 place-items-center rounded-xl text-lg shrink-0" style="background:var(--pill)">🫶</span><div><div>4.14 Cambia de zapatos: escenas breves</div><div class="text-xs font-semibold text-slate-500 mt-0.5">Trato Justo y responsable a nuestros colaboradores · 25 min · 6–30 personas</div></div></summary>
+            <div class="ficha-body">
+              <div class="meta-grid"><div class="meta"><div class="k">Valor</div><div class="v">Trato Justo y responsable a nuestros colaboradores</div></div><div class="meta"><div class="k">Duración</div><div class="v">25 minutos</div></div><div class="meta"><div class="k">Participantes</div><div class="v">6 a 30 personas</div></div></div>
+              <p class="subhead">Objetivo</p><p class="text-slate-600 leading-relaxed">Practicar empatía y diálogo respetuoso entre funciones distintas.</p>
+              <p class="subhead">Materiales</p><p class="text-slate-600 leading-relaxed">Tarjetas de roles ficticios; situaciones; cronómetro.</p>
+              <p class="subhead">Preparación</p><p class="text-slate-600 leading-relaxed">Preparar escenarios sin referencias a casos reales o datos personales.</p>
+              <p class="subhead">Desarrollo de la actividad</p><p class="text-slate-600 leading-relaxed">Cada equipo recibe una situación laboral ficticia y dos roles diferentes. Los participantes cuentan con dos minutos para preparar una representación de un minuto. Después de realizarla, intercambian los papeles y repiten la escena desde la otra perspectiva. Quienes observan señalan oportunidades de mejora en la escucha y el trato. Finalmente, cada grupo formula una expresión que pueda utilizarse para abordar desacuerdos de manera respetuosa.</p>
+              <p class="subhead">Preguntas de reflexión</p><ul class="list-check"><li><span class="dot">?</span><span>¿Qué cambió al intercambiar roles?</span></li><li><span class="dot">?</span><span>¿Cómo validar la perspectiva de otra persona?</span></li></ul>
+              <p class="subhead">Cierre</p><div class="callout">Comprender la perspectiva ajena facilita acuerdos respetuosos.</div>
+              <p class="subhead">Fundamento metodológico</p><p class="text-slate-600 leading-relaxed">Utiliza la dramatización y el intercambio de roles para examinar una misma situación desde diferentes perspectivas y practicar la comunicación respetuosa.</p>
+              <p class="subhead">Modalidad alternativa</p><p class="text-slate-600 leading-relaxed">Los participantes pueden narrar las escenas sin representarlas físicamente; el intercambio de perspectivas se mantiene.</p>
+            </div>
+          </details>
+
+          <details class="ficha">
+            <summary><span class="grid h-9 w-9 place-items-center rounded-xl text-lg shrink-0" style="background:var(--pill)">🌱</span><div><div>4.15 Mapa de impacto en movimiento</div><div class="text-xs font-semibold text-slate-500 mt-0.5">Responsabilidad Social con nuestras comunidades, colaboradores y sus familias · 25 min · 8–36 personas</div></div></summary>
+            <div class="ficha-body">
+              <div class="meta-grid"><div class="meta"><div class="k">Valor</div><div class="v">Responsabilidad Social con nuestras comunidades, colaboradores y sus familias</div></div><div class="meta"><div class="k">Duración</div><div class="v">25 minutos</div></div><div class="meta"><div class="k">Participantes</div><div class="v">8 a 36 personas</div></div></div>
+              <p class="subhead">Objetivo</p><p class="text-slate-600 leading-relaxed">Identificar a quién afecta una decisión y cómo reducir impactos negativos.</p>
+              <p class="subhead">Materiales</p><p class="text-slate-600 leading-relaxed">Carteles con grupos de interés; tarjetas de acciones; cinta.</p>
+              <p class="subhead">Preparación</p><p class="text-slate-600 leading-relaxed">Colocar carteles de comunidad, colaboradores, familias y clientes en zonas accesibles.</p>
+              <p class="subhead">Desarrollo de la actividad</p><p class="text-slate-600 leading-relaxed">El facilitador presenta una acción ficticia relacionada con voluntariado o manejo responsable de recursos. Cada equipo se ubica junto al cartel del grupo de interés que considera más afectado: comunidad, colaboradores, familias o clientes. Los participantes explican posibles beneficios y riesgos, escuchan otras perspectivas y pueden cambiar de posición. Al concluir, construyen una propuesta equilibrada e identifican una acción concreta que permita valorar sus efectos.</p>
+              <p class="subhead">Preguntas de reflexión</p><ul class="list-check"><li><span class="dot">?</span><span>¿A quién no habíamos considerado?</span></li><li><span class="dot">?</span><span>¿Cómo evitamos ofrecer lo que no podemos cumplir?</span></li></ul>
+              <p class="subhead">Cierre</p><div class="callout">La responsabilidad social exige anticipar efectos sobre diferentes personas.</div>
+              <p class="subhead">Fundamento metodológico</p><p class="text-slate-600 leading-relaxed">Se apoya en la identificación de grupos de interés y el análisis de consecuencias. La selección de posiciones permite reconocer cómo una misma acción afecta a diferentes personas.</p>
+              <p class="subhead">Modalidad alternativa</p><p class="text-slate-600 leading-relaxed">Los carteles de grupos de interés pueden presentarse en una mesa y cada equipo elegir su posición con tarjetas.</p>
+            </div>
+          </details>
+
+          <details class="ficha">
+            <summary><span class="grid h-9 w-9 place-items-center rounded-xl text-lg shrink-0" style="background:var(--pill)">🌱</span><div><div>4.16 Cadena de buenas acciones</div><div class="text-xs font-semibold text-slate-500 mt-0.5">Responsabilidad Social con nuestras comunidades, colaboradores y sus familias · 20 min · 6–40 personas</div></div></summary>
+            <div class="ficha-body">
+              <div class="meta-grid"><div class="meta"><div class="k">Valor</div><div class="v">Responsabilidad Social con nuestras comunidades, colaboradores y sus familias</div></div><div class="meta"><div class="k">Duración</div><div class="v">20 minutos</div></div><div class="meta"><div class="k">Participantes</div><div class="v">6 a 40 personas</div></div></div>
+              <p class="subhead">Objetivo</p><p class="text-slate-600 leading-relaxed">Reconocer acciones sencillas de contribución social y compromiso responsable.</p>
+              <p class="subhead">Materiales</p><p class="text-slate-600 leading-relaxed">Tarjetas de acciones; cinta adhesiva; marcadores.</p>
+              <p class="subhead">Preparación</p><p class="text-slate-600 leading-relaxed">Preparar ejemplos realistas de cuidado de recursos y apoyo comunitario sin promesas institucionales.</p>
+              <p class="subhead">Desarrollo de la actividad</p><p class="text-slate-600 leading-relaxed">Se organizan equipos y se entregan tarjetas con acciones y posibles consecuencias. Cada grupo construye una cadena que relacione de manera coherente las acciones con sus efectos. Después intercambia una tarjeta con otro equipo y revisa su secuencia. Los participantes presentan una acción voluntaria y segura que podría generar un beneficio social e identifican los recursos y límites necesarios para realizarla de forma responsable.</p>
+              <p class="subhead">Preguntas de reflexión</p><ul class="list-check"><li><span class="dot">?</span><span>¿Qué efecto positivo puede producir una acción pequeña?</span></li><li><span class="dot">?</span><span>¿Qué necesitamos verificar antes de actuar?</span></li></ul>
+              <p class="subhead">Cierre</p><div class="callout">Contribuir a la comunidad requiere acciones responsables y sostenibles.</div>
+              <p class="subhead">Fundamento metodológico</p><p class="text-slate-600 leading-relaxed">Aplica la relación entre causas y consecuencias mediante un juego colaborativo. La actividad permite identificar acciones concretas y prever sus posibles efectos sociales.</p>
+              <p class="subhead">Modalidad alternativa</p><p class="text-slate-600 leading-relaxed">La cadena de acciones y consecuencias puede construirse con tarjetas ordenadas sobre una mesa.</p>
+            </div>
+          </details>
+        </div>
+      </section>
+
+      <section id="sesion" class="card p-6 sm:p-7 scroll-mt-24">
+        <p class="kicker">Sección 5</p>
+        <h2 class="section-title mt-1">Organización de la sesión y consulta digital</h2>
+        <div class="prose mt-4">
+          <p>Para organizar la sesión, primero se identifica el valor que se desea abordar y se consulta el índice o el banco digital. A continuación, se verifica la duración de la actividad, se preparan los materiales y se reserva un espacio para la reflexión. Como referencia, una sesión de 40 minutos puede distribuirse en bienvenida e indicaciones (5 minutos), dinámica (25 minutos), reflexión grupal (5 minutos) y cierre con registro de observaciones (5 minutos). Esta distribución debe ajustarse a la ficha seleccionada y al tiempo disponible.</p>
+          <p>El banco digital permite consultar las dinámicas por valor, duración, número de participantes y palabras clave, así como visualizar sus instrucciones. Su función es agilizar la consulta; no incluye la opción «Agregar al plan» ni genera cronogramas automáticamente. La programación de la sesión se realiza con el apoyo de la ficha correspondiente y queda sujeta a la revisión del área responsable.</p>
+        </div>
+        <div class="mt-5 grid gap-3 sm:grid-cols-4">
+          <div class="meta"><div class="k">Bienvenida e indicaciones</div><div class="v">5 min</div></div>
+          <div class="meta"><div class="k">Dinámica</div><div class="v">25 min</div></div>
+          <div class="meta"><div class="k">Reflexión grupal</div><div class="v">5 min</div></div>
+          <div class="meta"><div class="k">Cierre y registro</div><div class="v">5 min</div></div>
+        </div>
+      </section>
+
+      <section id="registro" class="card p-6 sm:p-7 scroll-mt-24">
+        <p class="kicker">Sección 6</p>
+        <h2 class="section-title mt-1">Registro de aplicación y mejora</h2>
+        <div class="prose mt-4">
+          <p>Después de cada actividad se recomienda registrar la fecha, el área, la dinámica aplicada, el número de asistentes, el tiempo utilizado, los recursos empleados y las mejoras identificadas. El registro se centra en el funcionamiento de la actividad, no en valorar individualmente a los participantes. Debe evitarse la recopilación innecesaria de datos personales.</p>
+        </div>
+      </section>
+
+      <section id="recursos" class="card p-6 sm:p-7 scroll-mt-24">
+        <p class="kicker">Sección 7</p>
+        <h2 class="section-title mt-1">Recursos de aplicación</h2>
+        <p class="mt-3 text-slate-600 leading-relaxed">Los siguientes casos son ejemplos ficticios que pueden copiarse en tarjetas y modificarse según el grupo, sin utilizar nombres, datos personales ni incidentes reales de colaboradores.</p>
+        <div class="mt-5 grid gap-4">
+          <div class="rounded-2xl border border-[#e5e8f3] p-4 bg-[#fbfcff]">
+            <p class="font-extrabold" style="color:var(--navy)">Honestidad — El semáforo de las decisiones</p>
+            <p class="mt-2 text-slate-600 leading-relaxed">Un cliente consulta si un artículo presenta una característica que no se ha podido verificar. ¿Se asegura que sí, se omite la duda o se consulta antes de responder?</p>
+          </div>
+          <div class="rounded-2xl border border-[#e5e8f3] p-4 bg-[#fbfcff]">
+            <p class="font-extrabold" style="color:var(--navy)">Honestidad — Detectives de la verdad</p>
+            <p class="mt-2 text-slate-600 leading-relaxed">En un inventario aparece una diferencia de dos unidades. Un reporte confirma el conteo; un mensaje informal atribuye la diferencia a una persona sin pruebas; falta consultar el registro de movimientos.</p>
+          </div>
+          <div class="rounded-2xl border border-[#e5e8f3] p-4 bg-[#fbfcff]">
+            <p class="font-extrabold" style="color:var(--navy)">Responsabilidad — Relevo de compromisos</p>
+            <p class="mt-2 text-slate-600 leading-relaxed">Preparar tarjetas con la secuencia: recibir solicitud, comprobar información, asignar responsable, ejecutar tarea, verificar resultado y comunicar cierre.</p>
+          </div>
+          <div class="rounded-2xl border border-[#e5e8f3] p-4 bg-[#fbfcff]">
+            <p class="font-extrabold" style="color:var(--navy)">Liderazgo — El líder cambia</p>
+            <p class="mt-2 text-slate-600 leading-relaxed">Primera ronda: ordenar figuras por tamaño. Segunda ronda: además, alternar colores. Tercera ronda: presentar la solución y explicar cómo se distribuyeron las funciones.</p>
+          </div>
+          <div class="rounded-2xl border border-[#e5e8f3] p-4 bg-[#fbfcff]">
+            <p class="font-extrabold" style="color:var(--navy)">Trato justo — Estaciones del respeto</p>
+            <p class="mt-2 text-slate-600 leading-relaxed">Una persona recibe comentarios en público sobre un error. El equipo debe proponer una forma respetuosa y objetiva de ofrecer retroalimentación.</p>
+          </div>
+          <div class="rounded-2xl border border-[#e5e8f3] p-4 bg-[#fbfcff]">
+            <p class="font-extrabold" style="color:var(--navy)">Responsabilidad social — Mapa de impacto</p>
+            <p class="mt-2 text-slate-600 leading-relaxed">Se plantea una campaña voluntaria de ahorro de recursos. Analizar beneficios, posibles dificultades y personas que deben ser tomadas en cuenta antes de implementarla.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="fundamento" class="card p-6 sm:p-7 scroll-mt-24">
+        <p class="kicker">Sección 8</p>
+        <h2 class="section-title mt-1">Fundamento metodológico y referencias en español</h2>
+        <div class="prose mt-4">
+          <p>El manual emplea análisis de casos, simulación de roles, resolución cooperativa de problemas, lluvia de ideas y reflexión grupal. Estas estrategias favorecen la participación y permiten vincular una experiencia con situaciones habituales de trabajo. Los libros citados respaldan los enfoques generales de formación y desarrollo de competencias; no se presentan como fuentes originales de las dieciséis dinámicas, cuya secuencia fue elaborada o adaptada para este material.</p>
+        </div>
+        <ul class="list-check mt-5">
+          <li><span class="dot">•</span><span>Chiavenato, I. (2009). <em>Gestión del talento humano</em> (3.ª ed.). McGraw-Hill Interamericana.</span></li>
+          <li><span class="dot">•</span><span>Alles, M. A. (2005). <em>Desarrollo del talento humano basado en competencias</em>. Granica. <a href="https://www.marthaalles.com/libros/desarrollo-del-talento-humano-basado-en-competencias/" target="_blank" rel="noopener" class="underline" style="color:var(--blue)">Enlace</a></span></li>
+          <li><span class="dot">•</span><span>Díaz Barriga Arceo, F. (2006). <em>Enseñanza situada: vínculo entre la escuela y la vida</em>. McGraw-Hill. <a href="https://www.mheducation.com.mx/ensenanza-situada-vinculo-entre-la-escuela-y-la-vida-9789701055168-latam" target="_blank" rel="noopener" class="underline" style="color:var(--blue)">Enlace</a></span></li>
+          <li><span class="dot">•</span><span>DIUNSA. (s. f.). <em>Nuestra historia</em>. <a href="https://www.diunsa.hn/nuestra-historia" target="_blank" rel="noopener" class="underline" style="color:var(--blue)">https://www.diunsa.hn/nuestra-historia</a></span></li>
+        </ul>
+        <div class="callout mt-5">
+          <p class="font-extrabold" style="color:var(--navy)">Alcance del material</p>
+          <p class="mt-1">Las actividades se elaboraron o adaptaron como recurso de apoyo. Su inclusión no implica que formen parte de una metodología oficial de DIUNSA ni que se haya evaluado su eficacia en la empresa. Antes de su utilización institucional deben revisarse con la persona responsable de Capacitación y Desarrollo.</p>
+        </div>
+      </section>
+    </div>
+  </div>
+</main>
+
+<footer class="mt-10 text-white" style="background:var(--navy)">
+  <div class="max-w-6xl mx-auto px-4 pt-10 pb-6">
+    <div id="ftrCols" class="grid gap-8 sm:grid-cols-2 lg:grid-cols-4"></div>
+    <p class="mt-10 text-center text-xs italic text-white/80" id="ftrBottom"></p>
+  </div>
+</footer>
+
+<script>
+  const esc = s => (s||'').toString().replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  function buildFooter(meta) {
+    const m = meta || {};
+    const anioActual = m.anio || new Date().getFullYear();
+    const col = (title, body) => `<div><h3 class="mb-3 text-lg font-extrabold">${title}</h3><ul class="space-y-1.5 text-sm">${body}</ul></div>`;
+    const li = x => `<li>${x}</li>`;
+    const datosEstudiante = [
+      m.autor,
+      m.correo ? `<a class="hover:underline" href="mailto:${esc(m.correo)}">${esc(m.correo)}</a>` : '',
+      m.carrera,
+      m.universidad
+    ].filter(Boolean).map(x => (x.startsWith('<a ') ? li(x) : li(esc(x)))).join('');
+    const datosPractica = [m.empresa, String(anioActual)].filter(Boolean).map(x => li(esc(x))).join('');
+    document.getElementById('ftrCols').innerHTML = col('Autor', datosEstudiante) + col('Práctica profesional', datosPractica);
+    const partesBottom = [`© ${anioActual}`, m.empresa ? esc(m.empresa) : '', m.autor ? `• ${esc(m.autor)}` : '', m.carrera ? `• ${esc(m.carrera)}` : '', m.universidad ? `(${esc(m.universidad)})` : ''].filter(Boolean);
+    document.getElementById('ftrBottom').textContent = partesBottom.join(' ');
+  }
+  fetch('tests.json')
+    .then(r => r.ok ? r.json() : Promise.reject(r.status))
+    .then(d => buildFooter(d.meta || {}))
+    .catch(() => buildFooter({ institucion:'DIUNSA', siglas:'DIUNSA', autor:'Reyna Alicia Cruz Hernadez', correo:'reyna.cruz@ujcv.edu.hn', universidad:'Universidad José Cecilio del Valle (UJCV)', carrera:'Psicología Industrial', empresa:'DIUNSA', anio:2026 }));
+</script>
+</body>
+</html>

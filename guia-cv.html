@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Guía práctica para elaborar tu CV · DIUNSA</title>
-<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Source+Sans+3:wght@500;600&display=swap" rel="stylesheet">
+<title>Guía para revisar currículums · DIUNSA</title>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Source+Sans+3:wght@500;600&family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&display=swap" rel="stylesheet">
 <style>
 :root{
   --bg:#e9edf3; --page:#fdfdfc; --ink:#1d2733; --muted:#5b6877; --rule:#d6dde6;
@@ -21,7 +21,7 @@ a{color:var(--blue)}
 
 /* barra */
 .bar{position:sticky;top:0;z-index:20;background:var(--page);border-bottom:1px solid var(--rule);font-family:"Source Sans 3",system-ui,sans-serif;font-size:15px}
-.bar-in{max-width:980px;margin:auto;display:flex;align-items:center;gap:.5rem;padding:.55rem 1rem}
+.bar-in{max-width:1240px;margin:auto;display:flex;align-items:center;gap:.5rem;padding:.55rem 1rem}
 .bar .title{font-weight:600;color:var(--navy);margin-right:auto;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .bar button,.bar select{font:inherit;color:var(--ink);background:transparent;border:1px solid var(--rule);border-radius:6px;padding:.35rem .65rem;cursor:pointer;max-width:48vw}
 .bar button:hover,.bar select:hover{border-color:var(--blue)}
@@ -29,7 +29,23 @@ a{color:var(--blue)}
 .progress i{display:block;height:100%;width:0;background:var(--blue);transition:width .25s}
 
 /* libro */
-.book{max-width:980px;margin:2rem auto 1rem;padding:0 1rem}
+.stage{max-width:1240px;margin:2rem auto 1rem;padding:0 1rem;display:grid;grid-template-columns:minmax(0,1fr);gap:1.5rem;align-items:start}
+@media(min-width:1000px){.stage.with{grid-template-columns:minmax(0,1fr) 350px}.stage.with #cvside{position:sticky;top:5rem;max-height:calc(100vh - 6.5rem);overflow:auto}}
+.stage:not(.with) #cvside{display:none}
+.book{min-width:0}
+#cvside{background:var(--page);border:1px solid var(--rule);border-radius:4px;padding:1.1rem 1.2rem 1.3rem;font-size:15px;line-height:1.55;box-shadow:0 1px 0 var(--rule),0 18px 40px -22px rgba(10,25,45,.35)}
+#cvside .cap{font-family:"Source Sans 3",sans-serif;font-weight:600;color:var(--blue);font-size:14px;margin-bottom:.8rem;padding-bottom:.5rem;border-bottom:1px solid var(--rule)}
+.cvp{border:1px solid var(--rule);background:var(--tint);padding:1rem 1.1rem;border-radius:3px;min-height:7rem}
+.cvp .empty{color:var(--muted);font-style:italic;border:2px dashed var(--rule);padding:1rem;border-radius:3px}
+.cvp .nm{font-size:1.35em;font-weight:700;color:var(--navy);line-height:1.2}
+.cvp .ct{color:var(--muted);font-size:.9em;margin:.2rem 0 .3rem}
+.cvp h4{margin:.9rem 0 .2rem;color:var(--blue);font-family:"Source Sans 3",sans-serif;font-size:.95em;padding-bottom:.15rem;border-bottom:1px solid var(--rule)}
+.cvp p{margin:0 0 .3rem}.cvp ul{margin:.15rem 0 .4rem;padding-left:1.05rem}
+.cvb{display:none;padding:.2rem .5rem;margin:0 -.5rem;border-left:3px solid transparent;border-radius:2px;transition:background .4s,border-color .4s}
+.cvb.show{display:block}
+.cvb.new{background:var(--page);border-left-color:var(--blue)}
+.cvb.new h4:after,.cvb.new .nm:after{content:" · nuevo";font-family:"Source Sans 3",sans-serif;font-size:.7em;font-weight:600;color:var(--blue)}
+.cvp .nm{display:block}
 .chapter{background:var(--page);border:1px solid var(--rule);border-radius:4px;padding:clamp(1.5rem,6vw,4.5rem) clamp(1.25rem,7vw,5.5rem);box-shadow:0 1px 0 var(--rule),0 18px 40px -22px rgba(10,25,45,.35);margin-bottom:2rem}
 .js .chapter{display:none;min-height:70vh}
 .js .chapter.on{display:block}
@@ -81,7 +97,7 @@ dl.fields dd{margin:.15rem 0 0;color:var(--ink)}
 .refs{padding-left:1.4rem}.refs li{margin-bottom:1rem;padding-left:.3rem;word-break:break-word;font-size:.88em}
 
 /* navegación */
-.pager{max-width:980px;margin:0 auto 3rem;padding:0 1rem;display:flex;gap:1rem;justify-content:space-between;font-family:"Source Sans 3",sans-serif}
+.pager{max-width:1240px;margin:0 auto 3rem;padding:0 1rem;display:flex;gap:1rem;justify-content:space-between;font-family:"Source Sans 3",sans-serif}
 .pager button{flex:1;max-width:48%;text-align:left;font:inherit;font-size:15px;color:var(--ink);background:var(--page);border:1px solid var(--rule);border-radius:6px;padding:.8rem 1rem;cursor:pointer}
 .pager button:last-child{text-align:right}
 .pager button:hover:not(:disabled){border-color:var(--blue)}
@@ -91,13 +107,110 @@ dl.fields dd{margin:.15rem 0 0;color:var(--ink)}
 .foot{text-align:center;color:var(--muted);font-size:13px;font-family:"Source Sans 3",sans-serif;padding:0 1rem 2rem}
 
 @media(max-width:600px){.num{font-size:3.6rem}.bar .title{display:none}.bar select{max-width:none;flex:1}}
-@media print{.bar,.pager,.start,.foot{display:none!important}body{background:#fff;font-size:12pt}.js .chapter{display:block!important;min-height:0}.chapter{box-shadow:none;border:0;break-after:page}}
+@media print{#cvside,.bar,.pager,.start,.foot{display:none!important}body{background:#fff;font-size:12pt}.js .chapter{display:block!important;min-height:0}.chapter{box-shadow:none;border:0;break-after:page}}
+
+.sem{border-left:5px solid var(--rule);padding:.5rem 0 .5rem 1rem;margin:1rem auto}
+.sem b{display:block;color:var(--navy)}
+.sem.v{border-color:#2e9b66}.sem.a{border-color:#e0a21a}.sem.r{border-color:#c94a4a}
+.role{border-top:1px solid var(--rule);padding-top:.4rem;margin-top:2rem}
+.role h3{margin-top:1rem;font-size:1.3rem}
+.role dt{font-family:"Source Sans 3",sans-serif;font-size:.8em;font-weight:600;color:var(--blue);margin-top:.9rem}
+.role dd{margin:.1rem 0 0}
+.fmt{font-family:"Source Sans 3",sans-serif;font-size:.8em;background:var(--tint);border:1px solid var(--rule);border-radius:4px;padding:.8rem 1rem;margin:1rem auto;line-height:1.6}
+.res{font-family:"Source Sans 3",sans-serif;font-size:.85em;border:2px solid var(--rule);border-radius:6px;padding:.9rem 1rem;margin:1.2rem auto}
+.res.v{border-color:#2e9b66}.res.a{border-color:#e0a21a}.res.r{border-color:#c94a4a}
+ol.steps{padding-left:1.3rem}ol.steps li{margin-bottom:.8rem}
+
+.chapter>.xl{max-width:48em}
+.final{border:1px solid var(--rule);background:var(--tint);border-radius:3px;padding:1.5rem clamp(1rem,4vw,2.2rem);font-size:.85em;line-height:1.6}
+.final .nm{display:block;font-size:1.7em;font-weight:700;color:var(--navy);line-height:1.2}
+.final .ct{color:var(--muted);margin:.3rem 0 .2rem}
+.final h4{margin:0 0 .25rem;color:var(--blue);font-family:"Source Sans 3",sans-serif;font-size:1em;padding-bottom:.15rem;border-bottom:1px solid var(--rule)}
+.final p{margin:0 0 .3rem}.final ul{margin:.15rem 0 .4rem;padding-left:1.1rem}
+.fr{display:grid;grid-template-columns:minmax(0,1fr) 190px;gap:1.2rem;padding:.9rem 0;border-top:1px solid var(--rule)}
+.fr:first-child{border-top:0;padding-top:0}
+.why{font-family:"Source Sans 3",sans-serif;font-size:.85em;color:var(--muted);border-left:3px solid var(--blue);padding-left:.7rem;align-self:start}
+.why b{color:var(--navy);display:block}
+.act{font-family:"Source Sans 3",sans-serif;font-size:15px;margin:1.2rem auto 0;background:var(--navy);color:var(--page);border:0;border-radius:6px;padding:.65rem 1.1rem;cursor:pointer;display:block}
+.act:hover{background:var(--blue)}
+@media(max-width:640px){.fr{grid-template-columns:1fr;gap:.5rem}}
+.print-one .chapter:not(.on){display:none!important}
+.print-one .why{display:none}
+@media print{.act{display:none!important}}
+
+/* ===== rediseño dinámico ===== */
+body{background-image:radial-gradient(var(--rule) 1px,transparent 1px);background-size:24px 24px}
+h1,h2,h3,.num{font-family:"Bricolage Grotesque","Source Sans 3",system-ui,sans-serif}
+h2{font-size:clamp(1.8rem,4.2vw,2.6rem);font-weight:800;letter-spacing:-.02em;line-height:1.1}
+h2:after{content:"";display:block;width:56px;height:5px;border-radius:3px;background:var(--ac,var(--blue));margin-top:.8rem}
+h3{font-weight:700}
+.progress{height:4px}.progress i{background:var(--acc,var(--blue))}
+.chapter{--ac:var(--blue);border-top:8px solid var(--ac)}
+#s1{--ac:#d9962a}#s2{--ac:#0b72d9}#s3{--ac:#7a54d6}#s4{--ac:#0f9488}#s5{--ac:#e0701f}#s6{--ac:#cc3b7a}#s7{--ac:#2e9b66}#s8{--ac:#4a6fa5}#s9{--ac:#d64545}#s10{--ac:#1f8a70}#s11{--ac:#3a7bd5}
+.chead{display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem}
+.chead .num{margin:0;font-size:6.5rem;font-weight:800;line-height:.85;color:var(--ac);opacity:1}
+.ico{width:76px;height:76px;border-radius:24px;display:grid;place-items:center;color:var(--ac);background:color-mix(in srgb,var(--ac) 15%,var(--page))}
+.ico svg,.tab svg{fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.note{border-left-color:var(--ac);background:color-mix(in srgb,var(--ac) 11%,var(--page))}
+.example .tag{color:var(--ac)}
+dl.fields dt{display:inline-block;font-family:"Source Sans 3",sans-serif;font-size:.78em;font-weight:600;color:var(--ink);background:color-mix(in srgb,var(--ac) 18%,var(--page));border-radius:99px;padding:.1rem .85rem;margin-top:1.3rem}
+.cmp th:first-child{background:color-mix(in srgb,var(--bad) 12%,var(--page))}.cmp th:last-child{background:color-mix(in srgb,var(--good) 12%,var(--page))}
+.cmp tbody tr{transition:background .2s}.cmp tbody tr:hover{background:color-mix(in srgb,var(--ac) 7%,var(--page))}
+ol.steps{list-style:none;padding:0;counter-reset:st}
+ol.steps li{counter-increment:st;position:relative;padding-left:3rem;min-height:2.2rem;margin-bottom:1rem}
+ol.steps li:before{content:counter(st);position:absolute;left:0;top:0;width:2.1rem;height:2.1rem;border-radius:50%;background:var(--ac);color:#fff;display:grid;place-items:center;font:700 .85rem "Source Sans 3",sans-serif}
+ol.steps li:not(:last-child):after{content:"";position:absolute;left:1.04rem;top:2.3rem;bottom:-.8rem;width:2px;background:var(--rule)}
+/* semáforo */
+.tlbox{display:grid;grid-template-columns:130px 1fr;gap:1.5rem;align-items:center;margin:1.5rem auto}
+.tl{width:130px;height:auto;overflow:visible}
+.lamp{opacity:.2;cursor:pointer;transition:opacity .35s,filter .35s;outline:none}
+.lamp.lit{opacity:1;filter:drop-shadow(0 0 14px currentColor)}
+.lamp:focus-visible circle{stroke:#fff;stroke-width:3}
+.sempanels .sem{margin:0;padding:1rem 1.1rem;border-left-width:6px;border-radius:0 8px 8px 0}
+.sem b{font-family:"Bricolage Grotesque",sans-serif;font-size:1.25em;margin-bottom:.2rem}
+.sem.v{background:color-mix(in srgb,#2e9b66 14%,var(--page))}.sem.a{background:color-mix(in srgb,#e0a21a 16%,var(--page))}.sem.r{background:color-mix(in srgb,#c94a4a 13%,var(--page))}
+.res{display:flex;align-items:center;gap:1rem}
+.ml{opacity:.2;transition:opacity .3s,filter .3s}.ml.lit{opacity:1;filter:drop-shadow(0 0 6px currentColor)}
+/* pestañas de puestos */
+.tabs{display:flex;flex-wrap:wrap;gap:.5rem;margin:1.5rem auto 1rem}
+.tab{display:flex;align-items:center;gap:.5rem;font:600 14px "Source Sans 3",sans-serif;color:var(--ink);background:transparent;border:1px solid var(--rule);border-radius:99px;padding:.45rem .95rem .45rem .65rem;cursor:pointer;transition:background .2s,color .2s,border-color .2s}
+.tab:hover{border-color:var(--ac)}.tab.on{background:var(--ac);color:#fff;border-color:var(--ac)}
+.js .role{display:none;border-top:0;margin-top:0}.js .role.act{display:block}
+/* portada */
+.chapter.cover{background:linear-gradient(140deg,#0b2442,#13335c 55%,#1a4b82);color:#fff;border:0;overflow:hidden}
+.js .cover.on{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:2rem;align-items:center}
+.chapter.cover>*{max-width:none;margin:0}
+.cover .org{color:#9ec1e6;border-bottom-color:#4aa3ff}
+.cover h1{color:#fff;font-size:clamp(2.6rem,6.5vw,4.6rem);font-weight:800;line-height:1.02;letter-spacing:-.03em}
+.cover .sub{color:#cfe3fa;font-style:normal;font-size:1.2em}
+.cover .for{color:#cfe0f3;border-left-color:#4aa3ff}
+.cover .start{background:#fff;color:#0b2442;font-weight:600;padding:.8rem 1.5rem;border-radius:99px;transition:transform .2s,background .2s}
+.cover .start:hover{background:#7ec0ff;transform:translateX(4px)}
+.cart{width:100%;max-width:400px;justify-self:center;overflow:visible}
+.cart .sheet{animation:float 6s ease-in-out infinite}
+.cart .ck{stroke-dasharray:30;stroke-dashoffset:30;animation:draw .5s forwards}
+.cart .lg{opacity:.2;animation:cyc 4.5s infinite}
+@keyframes float{50%{transform:translateY(-9px)}}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes cyc{0%,28%{opacity:1}34%,100%{opacity:.2}}
+@media(max-width:800px){.js .cover.on{grid-template-columns:1fr}.cart{max-width:260px}.chead .num{font-size:4.5rem}.ico{width:60px;height:60px}.tlbox{grid-template-columns:1fr}.tl{width:96px;margin:auto}}
+/* movimiento al cambiar de página */
+@keyframes rise{from{opacity:0;transform:translateY(16px)}}
+@keyframes pop{from{opacity:0;transform:scale(.6) rotate(-14deg)}}
+.js .chapter.on{animation:rise .45s both}
+.on .ico{animation:pop .5s .15s both}
+.on .fr{animation:rise .5s both}
+.on .fr:nth-child(2){animation-delay:.15s}.on .fr:nth-child(3){animation-delay:.3s}.on .fr:nth-child(4){animation-delay:.45s}.on .fr:nth-child(5){animation-delay:.6s}.on .fr:nth-child(6){animation-delay:.75s}
+.js .role.act{animation:rise .35s both}
+.cvb.new{animation:rise .5s both}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}.cart .ck{stroke-dashoffset:0}.cart .lg:nth-child(3){opacity:1}}
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="i-light" viewBox="0 0 24 24"><rect x="7" y="2" width="10" height="20" rx="3"/><circle cx="12" cy="7" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="12" cy="17" r="1.6"/></symbol><symbol id="i-id" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="11" r="2"/><path d="M6 16c.6-1.6 1.8-2.2 3-2.2s2.4.6 3 2.2M14 10h4M14 14h4"/></symbol><symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20c1-4 4-6 8-6s7 2 8 6"/></symbol><symbol id="i-cap" viewBox="0 0 24 24"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11.5V16c0 1.5 3 3 6 3s6-1.5 6-3v-4.5M22 9v6"/></symbol><symbol id="i-briefcase" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a1 1 0 011-1h4a1 1 0 011 1v2M3 13h18"/></symbol><symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></symbol><symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.7-3.5 3.2-5 6.5-5s5.8 1.5 6.5 5"/><circle cx="17" cy="9" r="2.5"/><path d="M17 14c2.5 0 4 1.2 4.5 4"/></symbol><symbol id="i-doc" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h6"/></symbol><symbol id="i-warn" viewBox="0 0 24 24"><path d="M12 3l10 17H2z"/><path d="M12 10v4M12 17v.5"/></symbol><symbol id="i-clip" viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4h6v3H9zM8.5 13l2.5 2.5L16 10.5"/></symbol><symbol id="i-badge" viewBox="0 0 24 24"><circle cx="12" cy="10" r="6"/><path d="M8.5 15.5L7 21l5-2.5 5 2.5-1.5-5.5M9.3 10l2 2 3.5-3.5"/></symbol><symbol id="i-cash" viewBox="0 0 24 24"><rect x="4" y="12" width="16" height="8" rx="1.5"/><path d="M7 12V6h10v6M8 16h2M14 16h2"/></symbol><symbol id="i-box" viewBox="0 0 24 24"><path d="M12 3l8 4v10l-8 4-8-4V7z"/><path d="M4 7l8 4 8-4M12 11v10"/></symbol><symbol id="i-tag" viewBox="0 0 24 24"><path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8.5" r="1.3"/></symbol><symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 6h7l2 2h9v11H3z"/></symbol><symbol id="i-headset" viewBox="0 0 24 24"><path d="M4 14v-2a8 8 0 0116 0v2"/><rect x="3" y="14" width="4" height="6" rx="1.5"/><rect x="17" y="14" width="4" height="6" rx="1.5"/><path d="M19 20c0 1.5-2 2-5 2"/></symbol></defs></svg>
 <header class="bar">
   <div class="bar-in">
-    <span class="title">DIUNSA · Guía para tu CV</span>
+    <span class="title">DIUNSA · Revisión de CV</span>
     <select id="toc" aria-label="Ir a un capítulo"></select>
     <button id="sm" aria-label="Reducir letra">A−</button>
     <button id="lg" aria-label="Aumentar letra">A+</button>
@@ -106,150 +219,292 @@ dl.fields dd{margin:.15rem 0 0;color:var(--ink)}
   <div class="progress"><i id="pg"></i></div>
 </header>
 
-<main class="book" id="book">
+<div class="stage" id="stage"><main class="book" id="book">
 
 <article class="chapter cover" id="portada" data-title="Portada">
-  <div class="org">DIUNSA · Coordinación de Reclutamiento y Selección · 2026</div>
-  <h1>Tu currículum vitae</h1>
-  <p class="sub">Guía práctica para prepararte para tu próxima oportunidad</p>
-  <p class="for">Presenta tus habilidades, conocimientos y experiencias con claridad para dar el siguiente paso en tu desarrollo profesional. Dirigida a practicantes y personas que buscan sus primeras oportunidades laborales. Su objetivo es ayudarte a organizar un CV claro, veraz y relevante para la vacante a la que deseas postularte.</p>
-  <button class="start" data-go="1">Comenzar a leer</button>
+  <div class="ctext">
+    <div class="org">DIUNSA · Coordinación de Reclutamiento y Selección · 2026</div>
+    <h1>Cómo revisar un currículum</h1>
+    <p class="sub">Guía para el equipo de reclutamiento, pensada para usarse sin supervisión directa</p>
+    <p class="for">Aquí encontrarás qué debe tener cada parte de un CV, cómo reconocer si está bien escrito, qué habilidades buscar según el puesto, cómo revisar las referencias y cuándo avanzar, verificar o consultar a la jefatura. No necesitas experiencia previa: sigue los capítulos en orden.</p>
+    <button class="start" data-go="1">Comenzar a leer</button>
+  </div>
+  <svg class="cart" viewBox="0 0 380 440" role="img" aria-label="Un currículum con verificaciones, una lupa y un semáforo">
+    <circle cx="190" cy="220" r="172" fill="#fff" opacity=".06"/>
+    <g class="sheet"><g transform="rotate(-4 170 200)">
+      <rect x="60" y="50" width="220" height="300" rx="14" fill="#fff"/>
+      <path d="M60 114V64a14 14 0 0114-14h192a14 14 0 0114 14v50z" fill="#0b72d9"/>
+      <circle cx="98" cy="82" r="18" fill="#fff"/><circle cx="98" cy="77" r="6" fill="#0b72d9"/><path d="M86 94c2-8 8-9 12-9s10 1 12 9z" fill="#0b72d9"/>
+      <rect x="128" y="70" width="110" height="9" rx="4.5" fill="#fff"/><rect x="128" y="87" width="74" height="7" rx="3.5" fill="#fff" opacity=".6"/>
+      <rect x="84" y="140" width="120" height="8" rx="4" fill="#c9d6e6"/><rect x="84" y="156" width="80" height="7" rx="3.5" fill="#e0e8f2"/>
+      <circle cx="248" cy="148" r="12" fill="#2fbf71"/><path class="ck" style="animation-delay:.6s" d="M242 148l4 4 8-8" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+      <rect x="84" y="196" width="120" height="8" rx="4" fill="#c9d6e6"/><rect x="84" y="212" width="90" height="7" rx="3.5" fill="#e0e8f2"/>
+      <circle cx="248" cy="204" r="12" fill="#2fbf71"/><path class="ck" style="animation-delay:1.1s" d="M242 204l4 4 8-8" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+      <rect x="84" y="252" width="120" height="8" rx="4" fill="#c9d6e6"/><rect x="84" y="268" width="60" height="7" rx="3.5" fill="#e0e8f2"/>
+      <circle cx="248" cy="260" r="12" fill="#f2b01e"/><path class="ck" style="animation-delay:1.6s" d="M248 254v7M248 266v.5" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <rect x="84" y="308" width="100" height="8" rx="4" fill="#c9d6e6"/>
+    </g></g>
+    <g transform="translate(196 262)"><circle cx="48" cy="48" r="46" fill="#0b2442" fill-opacity=".35" stroke="#f2b01e" stroke-width="10"/><path d="M82 84l38 42" stroke="#f2b01e" stroke-width="14" stroke-linecap="round"/><path d="M30 50l14 14 26-28" stroke="#2fbf71" stroke-width="9" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>
+    <g transform="translate(304 24)"><rect width="50" height="118" rx="14" fill="#0b2442" stroke="#7ec0ff" stroke-width="2"/><circle class="lg" style="animation-delay:0s" cx="25" cy="27" r="11" fill="#e5484d"/><circle class="lg" style="animation-delay:1.5s" cx="25" cy="59" r="11" fill="#f2b01e"/><circle class="lg" style="animation-delay:3s" cx="25" cy="91" r="11" fill="#2fbf71"/></g>
+  </svg>
 </article>
 
-<article class="chapter" id="s1" data-title="1. Prepara tu CV">
+<article class="chapter" id="s1" data-cv="0" data-title="1. Cómo usar esta guía">
   <div class="num">1</div>
-  <h2>Prepara tu CV para tu próxima oportunidad</h2>
-  <p>El currículum vitae (CV) es un documento que reúne información pertinente sobre la formación, experiencia y competencias de una persona. Su función es mostrar, de forma clara y veraz, por qué su perfil puede responder a una vacante.</p>
-  <p>No es necesario contar con empleo previo para preparar un CV: las prácticas, proyectos académicos y actividades de voluntariado también pueden demostrar aprendizajes y capacidades cuando son relevantes.</p>
-  <p>Antes de comenzar, identifica el puesto al que deseas postularte, revisa sus requisitos y selecciona las experiencias que mejor muestran tus capacidades. Puedes preparar diferentes versiones de tu CV para distintas vacantes, siempre con información verdadera.</p>
+  <h2>Cómo usar esta guía</h2>
+  <p>Un currículum (CV) es la primera impresión de una persona candidata. Tu trabajo no es buscar un CV perfecto, sino responder tres preguntas: ¿tiene la información necesaria?, ¿esa información es coherente y creíble?, ¿encaja con lo que pide el puesto?</p>
+  <h3>El proceso en cinco pasos</h3>
+  <ol class="steps">
+    <li><strong>Lee el puesto primero.</strong> Antes de abrir el CV, ten a la vista los requisitos de la vacante.</li>
+    <li><strong>Revisa que esté completo.</strong> Contacto, formación, experiencia, habilidades y referencias (capítulos 2 a 7).</li>
+    <li><strong>Revisa que sea coherente.</strong> Fechas, puestos y funciones deben tener sentido entre sí.</li>
+    <li><strong>Verifica lo importante.</strong> Llama al teléfono y, cuando corresponda, a las referencias.</li>
+    <li><strong>Clasifica y registra.</strong> Usa el semáforo y la ficha del capítulo 10.</li>
+  </ol>
+  <h3>El semáforo de decisión</h3>
+  <div class="tlbox wide"><svg class="tl" viewBox="0 0 110 290" role="group" aria-label="Semáforo de decisión: toca una luz">
+<rect x="12" y="6" width="86" height="278" rx="30" fill="#14202e" stroke="#2c3e55" stroke-width="3"/>
+<g class="lamp" data-k="r" style="color:#e5484d" tabindex="0" role="button" aria-label="Rojo: consultar a jefatura"><circle cx="55" cy="62" r="29" fill="currentColor"/><ellipse cx="46" cy="52" rx="10" ry="6" fill="#fff" opacity=".3"/></g>
+<g class="lamp" data-k="a" style="color:#f2b01e" tabindex="0" role="button" aria-label="Amarillo: verificar"><circle cx="55" cy="145" r="29" fill="currentColor"/><ellipse cx="46" cy="135" rx="10" ry="6" fill="#fff" opacity=".3"/></g>
+<g class="lamp" data-k="v" style="color:#2fbf71" tabindex="0" role="button" aria-label="Verde: avanza"><circle cx="55" cy="228" r="29" fill="currentColor"/><ellipse cx="46" cy="218" rx="10" ry="6" fill="#fff" opacity=".3"/></g></svg>
+<div class="sempanels"><div class="sem v"><b>Verde · Avanza</b>Datos completos y verificables, experiencia relacionada con el puesto, fechas coherentes.</div>
+  <div class="sem a"><b>Amarillo · Verificar</b>Falta un dato o hay una duda que se puede aclarar con una llamada o en la entrevista.</div>
+  <div class="sem r"><b>Rojo · Consultar a jefatura</b>Información falsa comprobada, contradicciones graves o falta de un requisito indispensable del puesto.</div></div></div>
+  <p class="small">Toca cada luz del semáforo para ver qué significa.</p>
+  <p class="small">Ante la duda, no descartes ni apruebes por tu cuenta: marca amarillo y escribe qué quieres aclarar.</p>
 </article>
 
-<article class="chapter" id="s2" data-title="2. Información esencial">
+<article class="chapter" id="s2" data-cv="1" data-new="1" data-title="2. Datos de contacto">
   <div class="num">2</div>
-  <h2>Organiza la información esencial</h2>
-  <p>Cada sección de tu CV debe cumplir una función clara. Incluye información útil para la vacante y evita datos que no aporten a la evaluación de tu perfil.</p>
+  <h2>Datos de contacto</h2>
+  <p>Si no se puede contactar a la persona, el resto del CV no sirve. Esta es la primera parte que debes comprobar, y la más rápida.</p>
   <dl class="fields">
-    <dt>Datos de contacto</dt><dd>Nombre y apellidos, ciudad o municipio, teléfono activo, correo formal y, si es pertinente, enlace a portafolio o perfil profesional.</dd>
-    <dt>Perfil profesional</dt><dd>Presentación breve que indique qué estudias o has estudiado, qué sabes hacer y a qué tipo de puesto deseas contribuir.</dd>
-    <dt>Experiencia y prácticas</dt><dd>Organización, puesto o tipo de práctica, fechas y funciones relevantes, con aportes o resultados comprobables cuando existan.</dd>
-    <dt>Formación</dt><dd>Título o programa académico, centro de estudios y fechas. Si continúas estudiando, indica “En curso”.</dd>
-    <dt>Habilidades</dt><dd>Conocimientos técnicos, herramientas digitales e idiomas; habilidades interpersonales relacionadas con actividades reales.</dd>
-    <dt>Formación complementaria</dt><dd>Cursos, certificaciones y proyectos relevantes para el cargo.</dd>
+    <dt>Nombre completo</dt><dd>Nombres y apellidos, sin apodos. Más adelante debe coincidir con sus documentos oficiales.</dd>
+    <dt>Número de teléfono</dt><dd>En Honduras tiene 8 dígitos (por ejemplo 9999-0000), con o sin el código +504. Debe estar escrito completo y sin letras. Pruébalo: llama o escribe por WhatsApp. Si no contesta, intenta en otro horario antes de marcarlo como dato dudoso.</dd>
+    <dt>Correo electrónico</dt><dd>De apariencia formal, con el nombre de la persona (por ejemplo, nombre.apellido@correo.com). Los correos con apodos o frases informales no son motivo de descarte, pero conviene sugerir uno formal.</dd>
+    <dt>Ubicación o dirección</dt><dd>Basta con colonia, barrio o municipio y ciudad. Sirve para saber si puede llegar al lugar de trabajo y cumplir los turnos. La dirección exacta se pide después, en la solicitud de empleo.</dd>
   </dl>
-  <div class="note">Evita incluir información personal no necesaria para valorar tus competencias, como dirección domiciliaria exacta, número de identidad, estado civil o religión, salvo que exista una solicitud legítima y pertinente. La fotografía no es un requisito universal; consulta las indicaciones de la vacante.</div>
+  <div class="note">Un CV no necesita incluir número de identidad, estado civil, religión ni fotografía. Si los trae, no los uses para decidir. Si la empresa requiere algún documento, se solicita en una etapa posterior.</div>
 </article>
 
-<article class="chapter" id="s3" data-title="3. Perfil profesional">
+<article class="chapter" id="s3" data-cv="2" data-new="1" data-title="3. Perfil u objetivo">
   <div class="num">3</div>
-  <h2>Redacta un perfil profesional concreto</h2>
-  <p>El perfil profesional suele ocupar entre dos y cuatro líneas. Conviene que identifique tu formación, una o dos capacidades específicas y el tipo de contribución que puedes ofrecer. Sustituye las frases genéricas por información demostrable.</p>
-  <div class="example">
-    <span class="tag">Ejemplo para una persona que inicia su trayectoria</span>
-    <blockquote>“Estudiante de Administración de Empresas con experiencia de práctica en organización documental, registro de información y atención de consultas. Manejo herramientas básicas de ofimática y busco contribuir al seguimiento ordenado de procesos administrativos”.</blockquote>
-  </div>
-  <p class="small">Este texto es ficticio. Cada practicante debe ajustarlo a su propia formación, habilidades y actividades realizadas.</p>
+  <h2>Perfil u objetivo</h2>
+  <p>Es un párrafo corto, de dos a cuatro líneas, al inicio del CV. Es opcional, pero cuando existe te dice rápido quién es la persona y qué busca.</p>
+  <h3>Qué debe decir</h3>
+  <ul class="plain">
+    <li>Qué estudia o estudió, o a qué se dedica.</li>
+    <li>Una o dos cosas que sabe hacer.</li>
+    <li>Qué tipo de puesto busca.</li>
+  </ul>
+  <table class="cmp wide">
+    <thead><tr><th>Señal de alerta</th><th>Lo esperado</th></tr></thead>
+    <tbody>
+      <tr><td>“Persona responsable, proactiva y con ganas de superarse”, sin nada más.</td><td>“Bachiller en Administración con práctica en caja y atención al público; busco un puesto de cajero”.</td></tr>
+      <tr><td>Pide un puesto que no tiene relación con nada de su CV, sin explicación.</td><td>El objetivo coincide con su formación o experiencia, o explica el cambio.</td></tr>
+    </tbody>
+  </table>
+  <p class="small">Si no hay perfil, no es un error: pasa a la experiencia y la formación.</p>
 </article>
 
-<article class="chapter" id="s4" data-title="4. Prácticas y experiencia">
+<article class="chapter" id="s4" data-cv="3" data-new="1" data-title="4. Formación académica">
   <div class="num">4</div>
-  <h2>Presenta tus prácticas como experiencia relevante</h2>
-  <p>Las prácticas profesionales pueden incluirse en la sección “Experiencia” o “Prácticas profesionales”. Señala el área, período y tareas principales, con verbos de acción y sin atribuirte responsabilidades de otras personas.</p>
-  <div class="example">
-    <span class="tag">Ejemplo ficticio</span>
-    <p><strong>Practicante de Recursos Humanos</strong> · Organización de ejemplo · septiembre–noviembre de 2026</p>
-    <ul class="plain">
-      <li>Apoyé en la organización y revisión de expedientes de candidatos.</li>
-      <li>Colaboré en el seguimiento de entrevistas y en el registro de información del proceso de selección.</li>
-      <li>Preparé documentación y materiales de apoyo conforme a las instrucciones del área.</li>
-    </ul>
-  </div>
-  <p>Cuando tengas resultados verificables, puedes añadirlos: cantidad de documentos organizados, actividades apoyadas o herramientas utilizadas. No inventes porcentajes, ahorros ni cifras.</p>
-  <h3>De una tarea a una contribución clara</h3>
-  <table class="cmp wide">
-    <thead><tr><th>Muy general</th><th>Más concreto y verificable</th></tr></thead>
-    <tbody>
-      <tr><td>“Hice documentos”.</td><td>“Organicé expedientes de ingreso y verifiqué que la documentación estuviera completa”.</td></tr>
-      <tr><td>“Ayudé en entrevistas”.</td><td>“Apoyé la programación de entrevistas y registré información inicial de candidatos, bajo supervisión”.</td></tr>
-      <tr><td>“Soy bueno con Excel”.</td><td>“Elaboré una hoja de seguimiento en Excel para registrar tareas y fechas del equipo”.</td></tr>
-    </tbody>
-  </table>
+  <h2>Formación académica</h2>
+  <p>Aquí confirmas el nivel de estudios que pide el puesto y que lo declarado sea claro.</p>
+  <dl class="fields">
+    <dt>Qué debe tener cada estudio</dt><dd>Título o nivel (primaria, bachillerato, técnico, licenciatura), nombre del centro educativo y año de finalización. Si sigue estudiando, debe decir “En curso”.</dd>
+    <dt>Cómo revisarlo</dt><dd>Compara el nivel con el requisito de la vacante. Revisa que los años tengan sentido (no se termina un bachillerato en un año imposible). Distingue entre título obtenido, estudios en curso y estudios incompletos.</dd>
+    <dt>Cursos y certificaciones</dt><dd>Deben indicar nombre del curso, institución y año. Suman cuando se relacionan con el puesto (por ejemplo, manejo de caja, Excel, servicio al cliente, manejo de inventarios).</dd>
+    <dt>Idiomas</dt><dd>Debe indicar el nivel (básico, intermedio, avanzado o A1 a C2). Si el puesto lo exige, compruébalo con una breve conversación.</dd>
+  </dl>
+  <div class="note">Si el puesto exige un título y la persona solo dice “estudios en…”, márcalo amarillo y pregunta si lo concluyó.</div>
 </article>
 
-<article class="chapter" id="s5" data-title="5. Competencias y formación">
+<article class="chapter" id="s5" data-cv="4" data-new="1" data-title="5. Experiencia laboral">
   <div class="num">5</div>
-  <h2>Describe competencias y formación sin exagerar</h2>
-  <p>Las habilidades técnicas son conocimientos que puedes utilizar, como Excel, atención al cliente, elaboración de informes o manejo de herramientas propias de tu especialidad. Las habilidades interpersonales incluyen comunicación, colaboración, organización y resolución de problemas. Incluye solo las que puedas explicar mediante un ejemplo real.</p>
-  <p>En idiomas, indica un nivel que puedas demostrar; cuando lo conozcas, puedes usar una referencia como A1, A2, B1, B2, C1 o C2. En formación, distingue claramente entre título obtenido, estudios en curso y cursos de corta duración.</p>
-</article>
-
-<article class="chapter" id="s6" data-title="6. Ejemplo de CV">
-  <div class="num">6</div>
-  <h2>Ejemplo de currículum para primer empleo</h2>
-  <p>Usa este modelo como referencia visual. Adáptalo a tu formación, experiencia y a la vacante que te interesa.</p>
-  <div class="sheet wide">
-    <div class="tg">Modelo demostrativo · Datos ficticios</div>
-    <div class="nm">MARÍA EJEMPLO</div>
-    <div class="ct">Tegucigalpa, Honduras | maria.ejemplo@correo.com | 9999-0000</div>
-    <h4>Perfil</h4>
-    <p>Estudiante de Administración con práctica en organización de documentos y seguimiento de actividades administrativas.</p>
-    <h4>Prácticas</h4>
-    <p><strong>Asistente en práctica</strong> | Organización de ejemplo | 2026</p>
-    <ul><li>Registré información en hojas de seguimiento.</li><li>Apoyé en la clasificación de documentos y consultas internas.</li></ul>
-    <h4>Formación</h4>
-    <p><strong>Bachillerato Técnico Profesional en Administración</strong> | Centro educativo de ejemplo | 2026</p>
-    <h4>Habilidades</h4>
-    <p>Word, Excel básico, organización documental y comunicación.</p>
-    <h4>Cursos</h4>
-    <p><strong>Excel básico</strong> | Entidad formativa de ejemplo | 2026</p>
-  </div>
-</article>
-
-<article class="chapter" id="s7" data-title="7. Presentación y envío">
-  <div class="num">7</div>
-  <h2>Presentación y envío del archivo</h2>
-  <p>Prioriza una presentación limpia, títulos fácilmente reconocibles, ortografía correcta y orden cronológico claro. Para quien comienza su trayectoria, una página suele ser suficiente si permite mostrar lo relevante; no se trata de un límite obligatorio.</p>
-  <p>Si la postulación se realiza mediante una plataforma automatizada, es prudente usar un formato sencillo, con texto seleccionable y sin tablas complejas ni elementos decorativos que dificulten la lectura.</p>
-  <p>Guarda el documento en PDF cuando así lo solicite la empresa. Si la convocatoria exige otro formato, sigue sus instrucciones. Utiliza un nombre de archivo identificable, por ejemplo: <strong>Nombre_Apellido_CV.pdf</strong>.</p>
-</article>
-
-<article class="chapter" id="s8" data-title="8. Errores frecuentes">
-  <div class="num">8</div>
-  <h2>Errores frecuentes y cómo corregirlos</h2>
+  <h2>Experiencia laboral</h2>
+  <p>Es la parte que más pesa en la decisión. Revísala experiencia por experiencia, empezando por la más reciente, que debe aparecer primero.</p>
+  <h3>Qué debe tener cada experiencia</h3>
+  <ul class="plain">
+    <li>Nombre de la empresa o negocio.</li>
+    <li>Puesto que ocupó.</li>
+    <li>Fechas de inicio y fin, al menos mes y año.</li>
+    <li>Dos o tres funciones principales, escritas con verbos de acción (atendí, registré, organicé, cobré).</li>
+  </ul>
+  <h3>Qué comprobar</h3>
+  <ul class="plain">
+    <li><strong>Fechas:</strong> que no se crucen sin explicación y que sumen la experiencia que pide el puesto.</li>
+    <li><strong>Vacíos:</strong> si hay más de seis meses sin actividad, pregunta qué hizo en ese tiempo. Pueden ser estudios, cuidado familiar o búsqueda de empleo; no es una falta.</li>
+    <li><strong>Cambios frecuentes:</strong> varios trabajos de pocos meses merecen una pregunta sobre los motivos.</li>
+    <li><strong>Funciones:</strong> deben corresponder al puesto declarado. Un “gerente” que solo describe tareas de apoyo es una incoherencia a aclarar.</li>
+    <li><strong>Empresa:</strong> si es posible, confirma que existe y qué tipo de negocio es.</li>
+  </ul>
   <table class="cmp wide">
-    <thead><tr><th>Evita</th><th>En su lugar</th></tr></thead>
+    <thead><tr><th>Señal de alerta</th><th>Lo esperado</th></tr></thead>
     <tbody>
-      <tr><td>Repetir “responsable y proactivo” sin evidencia.</td><td>Incluye una actividad concreta que demuestre la competencia.</td></tr>
-      <tr><td>Afirmar puestos, fechas o logros inexistentes.</td><td>Describe honestamente prácticas, proyectos y aprendizajes.</td></tr>
-      <tr><td>Enviar un CV idéntico a todas las vacantes.</td><td>Ajusta el orden y el contenido según el puesto.</td></tr>
-      <tr><td>Utilizar letras pequeñas o diseños saturados.</td><td>Deja espacio, emplea encabezados claros y prioriza lo importante.</td></tr>
-      <tr><td>Agregar datos personales innecesarios.</td><td>Incluye solo información pertinente para el proceso.</td></tr>
+      <tr><td>“Trabajé en varias empresas” sin nombres ni fechas.</td><td>“Cajera · Supermercado Ejemplo · marzo 2023 – junio 2025”.</td></tr>
+      <tr><td>“Hacía de todo un poco”.</td><td>“Cobraba en caja, realizaba el cierre diario y atendía reclamos de clientes”.</td></tr>
     </tbody>
   </table>
+  <h3>Si es su primer empleo</h3>
+  <p>No lo descartes por no tener experiencia. Valora las prácticas profesionales, el voluntariado, los proyectos de estudio y los trabajos informales (por ejemplo, ayudar en un negocio familiar), siempre que los describa con claridad.</p>
 </article>
 
-<article class="chapter" id="s9" data-title="9. Revisión final">
-  <div class="num">9</div>
-  <h2>Revisión antes de postularte</h2>
-  <p>Usa esta lista para confirmar que tu CV está listo antes de enviarlo. Puedes marcar cada punto a medida que lo verifiques.</p>
-  <ul class="check">
-    <li><input type="checkbox" id="c1"><label for="c1">He identificado el puesto al que deseo aplicar.</label></li>
-    <li><input type="checkbox" id="c2"><label for="c2">Mis datos de contacto son correctos y están activos.</label></li>
-    <li><input type="checkbox" id="c3"><label for="c3">La formación, los períodos y las actividades descritas son verdaderos.</label></li>
-    <li><input type="checkbox" id="c4"><label for="c4">Mi CV muestra habilidades relacionadas con la vacante.</label></li>
-    <li><input type="checkbox" id="c5"><label for="c5">He revisado la ortografía y la legibilidad del documento.</label></li>
-    <li><input type="checkbox" id="c6"><label for="c6">El archivo abre correctamente y tiene un nombre profesional.</label></li>
+<article class="chapter" id="s6" data-cv="5" data-new="1" data-title="6. Habilidades según el puesto">
+  <div class="num">6</div>
+  <h2>Habilidades según el puesto</h2>
+  <p>Las habilidades deben tener relación con el puesto y con algo que la persona haya hecho. Una lista larga sin ejemplos pesa menos que tres habilidades con experiencia real. Estas guías son una referencia: si la vacante pide otra cosa, manda lo que diga la vacante.</p>
+
+  <section class="role">
+    <h3>Cajero o cajera</h3>
+    <dl>
+      <dt>Habilidades a buscar</dt><dd>Manejo de dinero y cuadre de caja, uso de punto de venta o caja registradora, cálculo básico, atención al cliente, orden y honestidad.</dd>
+      <dt>Experiencia que suma</dt><dd>Caja en supermercado, tienda, farmacia, restaurante o cualquier trabajo con cobros.</dd>
+      <dt>Para confirmar en la llamada</dt><dd>“¿Cómo cuadraba su caja al cierre?” y “¿Qué hace si al final falta dinero?”.</dd>
+    </dl>
+  </section>
+
+  <section class="role">
+    <h3>Auxiliar de piso, bodega o almacén</h3>
+    <dl>
+      <dt>Habilidades a buscar</dt><dd>Recepción y acomodo de mercadería, inventario, etiquetado, orden y limpieza del área, manejo seguro de cargas, trabajo en equipo y puntualidad.</dd>
+      <dt>Experiencia que suma</dt><dd>Bodegas, supermercados, tiendas, distribuidoras o negocios con inventario.</dd>
+      <dt>Para confirmar en la llamada</dt><dd>“¿Cómo organizaba la mercadería?” y “¿Qué hace si encuentra un producto dañado o vencido?”.</dd>
+    </dl>
+  </section>
+
+  <section class="role">
+    <h3>Vendedor o asesor de ventas</h3>
+    <dl>
+      <dt>Habilidades a buscar</dt><dd>Comunicación clara, conocimiento del producto, atención al cliente, cierre de la venta, manejo de quejas y trabajo por metas.</dd>
+      <dt>Experiencia que suma</dt><dd>Ventas en tienda, por catálogo o por teléfono, y atención en mostrador.</dd>
+      <dt>Para confirmar en la llamada</dt><dd>“Cuénteme una venta que le haya salido bien” y “¿Cómo atiende a un cliente molesto?”.</dd>
+    </dl>
+  </section>
+
+  <section class="role">
+    <h3>Auxiliar administrativo</h3>
+    <dl>
+      <dt>Habilidades a buscar</dt><dd>Word y Excel, archivo y orden de documentos, redacción básica, atención telefónica, confidencialidad y organización del tiempo.</dd>
+      <dt>Experiencia que suma</dt><dd>Oficinas, prácticas administrativas, secretaría, recepción o apoyo documental.</dd>
+      <dt>Para confirmar en la llamada</dt><dd>“¿Cómo organizaba los documentos?” y, si el puesto lo requiere, una prueba corta de Excel.</dd>
+    </dl>
+  </section>
+
+  <section class="role">
+    <h3>Atención al cliente o servicio</h3>
+    <dl>
+      <dt>Habilidades a buscar</dt><dd>Paciencia, comunicación clara, escucha, resolución de reclamos, registro de casos y trato respetuoso.</dd>
+      <dt>Experiencia que suma</dt><dd>Mostrador, call center, restaurantes, servicios o cualquier puesto de trato directo con público.</dd>
+      <dt>Para confirmar en la llamada</dt><dd>“¿Qué hizo la última vez que un cliente se quejó?”.</dd>
+    </dl>
+  </section>
+  <div class="note">Si la habilidad no aparece pero la experiencia sí, no es falta del CV: pregunta. Muchas personas hacen cosas que no saben nombrar.</div>
+</article>
+
+<article class="chapter" id="s7" data-cv="6" data-new="1" data-title="7. Referencias">
+  <div class="num">7</div>
+  <h2>Referencias</h2>
+  <p>Las referencias permiten confirmar con otra persona lo que dice el CV. Solo sirven si se pueden contactar, por eso lo primero es revisar cómo están escritas.</p>
+  <h3>Cómo deben escribirse</h3>
+  <div class="fmt">Nombre completo<br>Cargo que ocupa<br>Empresa o institución<br>Relación con la persona (jefe inmediato, supervisor, docente…)<br>Teléfono<br>Correo (opcional)</div>
+  <table class="cmp wide">
+    <thead><tr><th>Mal escrita</th><th>Bien escrita</th></tr></thead>
+    <tbody>
+      <tr><td>“Juan, jefe, 9999”.</td><td>“Juan Pérez Mejía · Supervisor de tienda · Supermercado Ejemplo · jefe inmediato · 9999-0000”.</td></tr>
+      <tr><td>“Disponibles a solicitud”.</td><td>Al menos dos referencias con todos los datos.</td></tr>
+    </tbody>
+  </table>
+  <h3>Qué tipo de referencias aceptar</h3>
+  <ul class="plain">
+    <li><strong>Laborales:</strong> jefe inmediato o supervisor de un empleo anterior. Son las más valiosas.</li>
+    <li><strong>Académicas:</strong> docentes o supervisores de práctica, útiles en el primer empleo.</li>
+    <li><strong>Personales:</strong> de apoyo, nunca la única. Los familiares directos no cuentan como referencia.</li>
+  </ul>
+  <h3>Cómo verificar una referencia</h3>
+  <ol class="steps">
+    <li>Preséntate: tu nombre, el área de la empresa y el motivo de la llamada.</li>
+    <li>Pide permiso: “¿Tiene unos minutos para confirmar información de una persona?”.</li>
+    <li>Confirma lo básico: puesto, fechas y relación con la persona.</li>
+    <li>Pregunta por su desempeño, puntualidad y trato con los demás.</li>
+    <li>Cierra con: “¿Volvería a trabajar con ella o con él?”.</li>
+    <li>Anota la fecha, el nombre de quien respondió y lo que dijo, con sus palabras.</li>
+  </ol>
+  <div class="note">No preguntes por salud, familia, religión, ideas políticas ni vida privada. Si no puedes comunicarte, intenta otro día y registra los intentos antes de marcar amarillo.</div>
+</article>
+
+<article class="chapter" id="s8" data-cv="6" data-title="8. Presentación del documento">
+  <div class="num">8</div>
+  <h2>Presentación del documento</h2>
+  <p>La presentación dice algo sobre el cuidado de la persona, pero no debe pesar más que su experiencia. Una persona con poca práctica en computadora puede tener un CV sencillo y ser muy buena candidata.</p>
+  <ul class="plain">
+    <li>Se lee con facilidad: secciones con título, letra legible, orden claro.</li>
+    <li>Ortografía razonable. Uno o dos errores no son motivo de descarte.</li>
+    <li>Tiene una o dos páginas y las fechas siguen un orden (de lo más reciente a lo más antiguo).</li>
+    <li>El archivo abre bien y tiene un nombre identificable, como Nombre_Apellido_CV.pdf.</li>
   </ul>
 </article>
 
-<article class="chapter" id="s10" data-title="10. Mantén tu CV actualizado">
+<article class="chapter" id="s9" data-cv="6" data-title="9. Señales de alerta">
+  <div class="num">9</div>
+  <h2>Señales de alerta y qué hacer</h2>
+  <p>Una señal de alerta no significa que la persona esté mintiendo: significa que debes preguntar. Decide con lo que compruebes, no con lo que sospeches.</p>
+  <table class="cmp wide">
+    <thead><tr><th>Lo que ves</th><th>Qué hacer</th></tr></thead>
+    <tbody>
+      <tr><td>Teléfono incompleto o que no responde.</td><td>Intenta otro día y busca otro medio (correo). Si nunca hay contacto, regístralo.</td></tr>
+      <tr><td>Fechas que se cruzan.</td><td>Pregunta si trabajó en dos lugares a la vez.</td></tr>
+      <tr><td>Un puesto muy alto para su edad o formación.</td><td>Pide que describa sus funciones y confirma con la referencia.</td></tr>
+      <tr><td>Sin referencias o sin datos de contacto.</td><td>Pídelas antes de avanzar.</td></tr>
+      <tr><td>Muchos cambios de trabajo en poco tiempo.</td><td>Pregunta los motivos con respeto.</td></tr>
+      <tr><td>Experiencia o título que la referencia desmiente.</td><td>Clasifica rojo y consulta a la jefatura con lo que anotaste.</td></tr>
+    </tbody>
+  </table>
+  <h3>Qué no puede influir en la decisión</h3>
+  <p>No se descarta ni se favorece a nadie por su edad, sexo, aspecto físico, religión, estado civil, embarazo, ideas políticas, origen o discapacidad. Se evalúa solo si la persona puede hacer el trabajo y si su información es verdadera.</p>
+</article>
+
+<article class="chapter" id="s10" data-cv="6" data-title="10. Ficha de revisión">
   <div class="num">10</div>
-  <h2>Mantén actualizado tu CV</h2>
-  <p>Al concluir tus prácticas, registra las actividades que desarrollaste, las herramientas que aprendiste a utilizar y los aportes que puedas demostrar.</p>
-  <p>Actualiza tu CV al adquirir nuevas competencias y conserva una versión editable para adaptarla a futuras oportunidades.</p>
+  <h2>Ficha de revisión</h2>
+  <p>Marca lo que ya comprobaste en el CV que estás revisando. La ficha te da una referencia; la decisión final se confirma con la jefatura cuando hay dudas.</p>
+  <ul class="check" id="ficha">
+    <li><input type="checkbox" id="f1"><label for="f1">El teléfono está completo y la persona respondió.</label></li>
+    <li><input type="checkbox" id="f2"><label for="f2">Tiene correo y ubicación (colonia o municipio).</label></li>
+    <li><input type="checkbox" id="f3"><label for="f3">Su nivel de estudios cumple lo que pide el puesto.</label></li>
+    <li><input type="checkbox" id="f4"><label for="f4">Cada experiencia tiene empresa, puesto, fechas y funciones.</label></li>
+    <li><input type="checkbox" id="f5"><label for="f5">Las fechas son coherentes y no hay vacíos sin explicar.</label></li>
+    <li><input type="checkbox" id="f6"><label for="f6">Su experiencia o práctica se relaciona con el puesto.</label></li>
+    <li><input type="checkbox" id="f7"><label for="f7">Sus habilidades coinciden con las del puesto (capítulo 6).</label></li>
+    <li><input type="checkbox" id="f8"><label for="f8">Tiene al menos dos referencias escritas con todos los datos.</label></li>
+    <li><input type="checkbox" id="f9"><label for="f9">Se confirmó al menos una referencia.</label></li>
+    <li><input type="checkbox" id="f10"><label for="f10">No hay contradicciones entre lo que dice el CV y lo que dijo por teléfono.</label></li>
+  </ul>
+  <div class="res" id="res" role="status"><svg class="mini" viewBox="0 0 120 36" width="108" height="32" aria-hidden="true"><circle class="ml" data-k="r" cx="18" cy="18" r="14" fill="#e5484d"/><circle class="ml" data-k="a" cx="60" cy="18" r="14" fill="#f2b01e"/><circle class="ml" data-k="v" cx="102" cy="18" r="14" fill="#2fbf71"/></svg><span id="rtx">Marca los puntos para ver la referencia.</span></div>
+  <p class="small">Referencia sugerida: 9 o 10 puntos, verde; de 6 a 8, amarillo; menos de 6, amarillo o rojo según lo que falte. Al registrar el resultado, escribe qué falta verificar.</p>
+</article>
+
+<article class="chapter" id="s11" data-title="11. El CV ideal completo">
+  <div class="num">11</div>
+  <h2>El CV ideal, terminado</h2>
+  <p>Este es el currículum que fuimos armando. A la derecha de cada parte está lo que debes confirmar al revisarlo. Úsalo como modelo mental: si un CV se parece a este, lo más probable es que esté completo, sea coherente y se pueda verificar.</p>
+  <div class="xl final">
+    <div class="fr"><div><span class="nm">CARLOS ANDRÉS EJEMPLO MEJÍA</span><div class="ct">Col. Ejemplo, Tegucigalpa · 9999-0000 · carlos.ejemplo@correo.com</div></div><div class="why"><b>Contacto (cap. 2)</b>Teléfono completo que responde, correo formal y ubicación.</div></div>
+    <div class="fr"><div><h4>Perfil</h4><p>Bachiller en Administración con más de tres años de experiencia en caja y atención al público. Manejo punto de venta y cuadre diario; busco un puesto de cajero donde aportar orden y buen trato.</p></div><div class="why"><b>Perfil (cap. 3)</b>Dice qué estudió, qué sabe hacer y qué puesto busca.</div></div>
+    <div class="fr"><div><h4>Formación</h4><p><strong>Bachiller Técnico Profesional en Administración</strong> · Instituto Ejemplo · 2021</p><p><strong>Servicio al cliente</strong> (curso) · Entidad de ejemplo · 2024</p><p>Inglés básico (A2)</p></div><div class="why"><b>Formación (cap. 4)</b>Título, centro y año. Cursos relacionados con el puesto.</div></div>
+    <div class="fr"><div><h4>Experiencia</h4><p><strong>Cajero</strong> · Supermercado Ejemplo · marzo 2023 – actualidad</p><ul><li>Cobro en caja y operación del punto de venta.</li><li>Cuadre y cierre diario de caja.</li><li>Atención de consultas y reclamos de clientes.</li></ul><p><strong>Auxiliar de piso</strong> · Tienda Ejemplo · enero 2022 – febrero 2023</p><ul><li>Acomodo y etiquetado de mercadería.</li><li>Apoyo en el inventario mensual.</li></ul></div><div class="why"><b>Experiencia (cap. 5)</b>Lo más reciente primero, con fechas sin cruces ni vacíos y funciones concretas.</div></div>
+    <div class="fr"><div><h4>Habilidades</h4><p>Punto de venta y caja · Cuadre de caja · Cálculo básico · Atención al cliente · Orden y puntualidad</p></div><div class="why"><b>Habilidades (cap. 6)</b>Coinciden con el puesto y se respaldan con la experiencia.</div></div>
+    <div class="fr"><div><h4>Referencias</h4><p><strong>Juan Pérez Mejía</strong> · Supervisor de tienda · Supermercado Ejemplo · jefe inmediato · 9999-0001</p><p><strong>Ana López Rivera</strong> · Docente · Instituto Ejemplo · referencia académica · 9999-0002</p></div><div class="why"><b>Referencias (cap. 7)</b>Nombre, cargo, empresa, relación y teléfono. Una laboral y una académica o personal.</div></div>
+  </div>
+  <p class="small" style="margin-top:1rem">Datos ficticios, solo como ejemplo.</p>
+  <!--
+  <button class="act" id="prt">Imprimir o guardar este CV como PDF</button>
+  -->
 </article>
 
 <article class="chapter" id="fuentes" data-title="Fuentes de consulta">
   <h2>Fuentes de consulta</h2>
+  <p class="small">La estructura de un CV se basa en las fuentes siguientes. Los criterios por puesto y los pasos de verificación son orientaciones prácticas del área y pueden ajustarse a cada vacante.</p>
   <ol class="refs">
     <li>Comisión Europea. (s. f.). <em>Crear tu CV Europass</em>. Europass. <a href="https://europass.europa.eu/es/create-europass-cv" target="_blank" rel="noopener">https://europass.europa.eu/es/create-europass-cv</a></li>
     <li>Consejo de la Unión Europea. (s. f.). <em>Breve guía para lograr un currículum eficaz en las instituciones de la UE</em>. <a href="https://www.consilium.europa.eu/es/general-secretariat/careers/candidate-toolkit/effective-cvs-for-eu-jobs/" target="_blank" rel="noopener">https://www.consilium.europa.eu/es/general-secretariat/careers/candidate-toolkit/effective-cvs-for-eu-jobs/</a></li>
@@ -257,12 +512,26 @@ dl.fields dd{margin:.15rem 0 0;color:var(--ink)}
   </ol>
 </article>
 </main>
+<aside id="cvside" aria-label="Currículum ideal que se va armando">
+  <div class="cap" id="cvcap">CV ideal</div>
+  <div class="cvp">
+    <div class="empty" id="cvempty">Tu CV ideal se irá armando aquí, paso a paso.</div>
+    <div class="cvb" data-step="1"><span class="nm">CARLOS ANDRÉS EJEMPLO MEJÍA</span><div class="ct">Col. Ejemplo, Tegucigalpa · 9999-0000 · carlos.ejemplo@correo.com</div></div>
+    <div class="cvb" data-step="2"><h4>Perfil</h4><p>Bachiller en Administración con más de tres años de experiencia en caja y atención al público. Manejo punto de venta y cuadre diario; busco un puesto de cajero donde aportar orden y buen trato.</p></div>
+    <div class="cvb" data-step="3"><h4>Formación</h4><p><strong>Bachiller Técnico Profesional en Administración</strong> · Instituto Ejemplo · 2021</p><p><strong>Servicio al cliente</strong> (curso) · Entidad de ejemplo · 2024</p><p>Inglés básico (A2)</p></div>
+    <div class="cvb" data-step="4"><h4>Experiencia</h4><p><strong>Cajero</strong> · Supermercado Ejemplo · marzo 2023 – actualidad</p><ul><li>Cobro en caja y operación del punto de venta.</li><li>Cuadre y cierre diario de caja.</li><li>Atención de consultas y reclamos de clientes.</li></ul><p><strong>Auxiliar de piso</strong> · Tienda Ejemplo · enero 2022 – febrero 2023</p><ul><li>Acomodo y etiquetado de mercadería.</li><li>Apoyo en el inventario mensual.</li></ul></div>
+    <div class="cvb" data-step="5"><h4>Habilidades</h4><p>Punto de venta y caja · Cuadre de caja · Cálculo básico · Atención al cliente · Orden y puntualidad</p></div>
+    <div class="cvb" data-step="6"><h4>Referencias</h4><p><strong>Juan Pérez Mejía</strong> · Supervisor de tienda · Supermercado Ejemplo · jefe inmediato · 9999-0001</p><p><strong>Ana López Rivera</strong> · Docente · Instituto Ejemplo · referencia académica · 9999-0002</p></div>
+  </div>
+  <p class="small" id="cvnote" style="margin:.8rem 0 0">Datos ficticios. Es un ejemplo de cómo debería verse cada parte cuando está bien hecha.</p>
+</aside>
+</div>
 
 <nav class="pager" id="pager" aria-label="Navegación entre capítulos">
   <button id="prev"><small>Anterior</small><b></b></button>
   <button id="next"><small>Siguiente</small><b></b></button>
 </nav>
-<div class="foot">DIUNSA · Guía práctica para elaborar tu currículum vitae · Recurso de orientación laboral</div>
+<div class="foot">DIUNSA · Guía para revisar currículums · Recurso interno de reclutamiento</div>
 
 <script>
 (function(){
@@ -280,12 +549,33 @@ dl.fields dd{margin:.15rem 0 0;color:var(--ink)}
     ch.forEach(function(c,k){c.classList.toggle('on',k===cur)});
     toc.value=cur;
     pg.style.width=(cur/(ch.length-1)*100)+'%';
+    sync();
+    root.style.setProperty('--acc',getComputedStyle(ch[cur]).getPropertyValue('--ac'));
     var p=ch[cur-1],n=ch[cur+1];
     prev.disabled=!p; next.disabled=!n;
     prev.querySelector('b').textContent=p?p.dataset.title:'';
     next.querySelector('b').textContent=n?n.dataset.title:'';
     if(push!==false){history.replaceState(null,'','#'+ch[cur].id)}
     window.scrollTo(0,0);
+  }
+  var ico={s1:'light',s2:'id',s3:'user',s4:'cap',s5:'briefcase',s6:'star',s7:'users',s8:'doc',s9:'warn',s10:'clip',s11:'badge'};
+  ch.forEach(function(c){var n=c.querySelector('.num');if(!n||!ico[c.id])return;var h=document.createElement('div'),i=document.createElement('div');h.className='chead';i.className='ico';i.innerHTML='<svg viewBox="0 0 24 24" width="40" height="40" aria-hidden="true"><use href="#i-'+ico[ico[c.id]?c.id:'']+'"/></svg>';n.parentNode.insertBefore(h,n);h.appendChild(n);h.appendChild(i)});
+  var lamps=[].slice.call(document.querySelectorAll('.tl .lamp')),sems=[].slice.call(document.querySelectorAll('#s1 .sem'));
+  function light(k){lamps.forEach(function(l){l.classList.toggle('lit',l.dataset.k===k)});sems.forEach(function(e){e.style.display=e.classList.contains(k)?'block':'none'})}
+  lamps.forEach(function(l){l.onclick=l.onmouseenter=function(){light(l.dataset.k)};l.onkeydown=function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();light(l.dataset.k)}}});
+  light('v');
+  var roles=[].slice.call(document.querySelectorAll('#s6 .role')),rico=['cash','box','tag','folder','headset'];
+  if(roles.length){var tb=document.createElement('div');tb.className='tabs wide';tb.setAttribute('role','tablist');
+    var pick=function(i){roles.forEach(function(r,k){r.classList.toggle('act',k===i);tb.children[k].classList.toggle('on',k===i);tb.children[k].setAttribute('aria-selected',k===i)})};
+    roles.forEach(function(r,i){var b=document.createElement('button');b.type='button';b.className='tab';b.setAttribute('role','tab');b.innerHTML='<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><use href="#i-'+rico[i]+'"/></svg><span>'+r.querySelector('h3').textContent+'</span>';b.onclick=function(){pick(i)};tb.appendChild(b)});
+    roles[0].parentNode.insertBefore(tb,roles[0]);pick(0)}
+  var stage=document.getElementById('stage'),blocks=[].slice.call(document.querySelectorAll('.cvb')),cap=document.getElementById('cvcap'),emp=document.getElementById('cvempty');
+  function sync(){
+    var d=ch[cur].dataset,has=d.cv!==undefined,v=has?+d.cv:0,nw=d.new?+d.new:-1;
+    stage.classList.toggle('with',has);
+    blocks.forEach(function(b){var st=+b.dataset.step;b.classList.toggle('show',st<=v);b.classList.toggle('new',st===nw&&nw===v)});
+    emp.style.display=v?'none':'block';
+    cap.textContent=v===0?'CV ideal · empieza aquí':(ch[cur].id==='s7'||+d.cv===6&&!d.new?'CV ideal · completo':'CV ideal · paso '+v+' de 6');
   }
   function fromHash(){
     var id=location.hash.slice(1),i=ch.findIndex(function(c){return c.id===id});
@@ -313,6 +603,13 @@ dl.fields dd{margin:.15rem 0 0;color:var(--ink)}
   document.getElementById('th').onclick=function(){theme(themes[(themes.indexOf(t)+1)%3])};
   theme(t);
 
+  var fi=[].slice.call(document.querySelectorAll('#ficha input')),rs=document.getElementById('res');
+  function ficha(){var n=fi.filter(function(x){return x.checked}).length,k=n>=9?'v':n>=6?'a':n?'r':'',t=n>=9?'Verde: puede avanzar.':n>=6?'Amarillo: verifica lo que falta antes de avanzar.':'Faltan comprobaciones: revisa lo pendiente o consulta a la jefatura.';
+    [].forEach.call(document.querySelectorAll('.ml'),function(m){m.classList.toggle('lit',m.dataset.k===k)});
+    rs.className='res '+k;document.getElementById('rtx').textContent=n?n+' de '+fi.length+' puntos. '+t:'Marca los puntos para ver la referencia.'}
+  fi.forEach(function(x){x.onchange=ficha});
+
+  //document.getElementById('prt').onclick=function(){root.classList.add('print-one');window.print();setTimeout(function(){root.classList.remove('print-one')},500)};
   fromHash();
 })();
 </script>

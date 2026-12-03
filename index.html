@@ -34,7 +34,7 @@ tailwind.config = { theme: { extend: { fontFamily: { sans: ['"Nunito Sans"','san
   #filters::-webkit-scrollbar { display:none; } #filters { scrollbar-width:none; }
   :focus-visible { outline:2px solid var(--blue); outline-offset:2px; }
 
-  
+
 /* pie de página */
 .sitefoot{background:#13335c;color:#fff;margin-top:1rem;font-family:"Source Sans 3",system-ui,sans-serif}
 .sf-in{max-width:1240px;margin:0 auto;padding:3rem 1.5rem 2rem}
@@ -114,8 +114,8 @@ tailwind.config = { theme: { extend: { fontFamily: { sans: ['"Nunito Sans"','san
 <!-- Modal -->
 <div id="modal" class="hidden fixed inset-0 z-50 bg-[#0b1d38]/70 flex items-center justify-center p-3" role="dialog" aria-modal="true" aria-labelledby="mTitle">
   <div class="bg-white w-full max-w-3xl max-h-[90vh] rounded-3xl overflow-hidden flex flex-col shadow-2xl">
-    <div id="mBar" class="h-2"></div>
-    <div class="flex items-start gap-3 p-5 pb-3">
+    <div id="mBar" class="h-2 shrink-0"></div>
+    <div class="flex items-start gap-3 p-5 pb-3 shrink-0">
       <div id="mEmoji" class="grid h-12 w-12 place-items-center rounded-2xl text-2xl"></div>
       <div class="min-w-0">
         <h2 id="mTitle" class="text-2xl font-extrabold leading-tight"></h2>
@@ -123,8 +123,8 @@ tailwind.config = { theme: { extend: { fontFamily: { sans: ['"Nunito Sans"','san
       </div>
       <button id="mClose" class="ml-auto rounded-full p-2 text-slate-500 hover:bg-[var(--pill)]" aria-label="Cerrar">✕</button>
     </div>
-    <div id="tabs" class="flex gap-1 overflow-x-auto border-b border-[#e5e8f3] px-4"></div>
-    <div id="panel" class="overflow-y-auto p-5 text-sm leading-relaxed"></div>
+    <div id="tabs" class="flex shrink-0 gap-1 overflow-x-auto border-b border-[#e5e8f3] px-4"></div>
+    <div id="panel" class="min-h-0 flex-1 overflow-y-auto p-5 text-sm leading-relaxed"></div>
   </div>
 </div>
 

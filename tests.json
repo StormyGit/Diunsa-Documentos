@@ -7,13 +7,11 @@
     "elaborado_por": "",
     "lugar": "",
     "fecha": "",
-    
     "autor": "Reyna Alicia Cruz Hernadez",
     "correo": "reyna.cruz@ujcv.edu.hn",
-    "universidad": "Universidad José Cecilio del Valle (UJCV) ",
+    "universidad": "Universidad José Cecilio del Valle (UJCV)",
     "carrera": "Psicología Industrial",
     "empresa": "DIUNSA",
-
     "anio": 2026
   },
   "tests": [
@@ -64,24 +62,7 @@
       "cierre": "La honestidad requiere reconocer hechos y actuar con transparencia.",
       "fundamento": "Se basa en el análisis de dilemas éticos y la discusión de alternativas de respuesta. La elección mediante colores incorpora participación activa y permite comparar decisiones ante casos laborales ficticios.",
       "alternativa": "Cuando el espacio sea reducido, cada equipo puede levantar una tarjeta verde, amarilla o roja desde su lugar.",
-      "caso_ejemplo": "Un cliente consulta si un artículo presenta una característica que no se ha podido verificar. ¿Se asegura que sí, se omite la duda o se consulta antes de responder?",
-      "archivos": [
-        {
-          "tipo": "INFORMATIVE",
-          "nombre": "Ficha - El semáforo de las decisiones.pdf",
-          "ruta": "files/semaforo_decisiones/Ficha - El semáforo de las decisiones.pdf"
-        },
-        {
-          "tipo": "EJEMPLO",
-          "nombre": "Casos de ejemplo (semáforo).pdf",
-          "ruta": "files/semaforo_decisiones/Casos de ejemplo (semáforo).pdf"
-        },
-        {
-          "tipo": "TARJETAS",
-          "nombre": "Tarjetas verde, amarilla y roja.pdf",
-          "ruta": "files/semaforo_decisiones/Tarjetas verde, amarilla y roja.pdf"
-        }
-      ]
+      "caso_ejemplo": "Un cliente consulta si un artículo presenta una característica que no se ha podido verificar. ¿Se asegura que sí, se omite la duda o se consulta antes de responder?"
     },
     {
       "id": "detectives_verdad",
@@ -130,19 +111,7 @@
       "cierre": "Ser honestos también implica comprobar antes de afirmar.",
       "fundamento": "Integra el análisis de casos con la clasificación de información en hechos, suposiciones y datos pendientes. El juego de detectives permite practicar la verificación de información antes de comunicar conclusiones.",
       "alternativa": "Las pistas pueden distribuirse en una hoja por equipo, sin desplazamientos ni uso de pizarrón.",
-      "caso_ejemplo": "En un inventario aparece una diferencia de dos unidades. Un reporte confirma el conteo; un mensaje informal atribuye la diferencia a una persona sin pruebas; falta consultar el registro de movimientos.",
-      "archivos": [
-        {
-          "tipo": "INFORMATIVE",
-          "nombre": "Ficha - Detectives de la verdad.pdf",
-          "ruta": "files/detectives_verdad/Ficha - Detectives de la verdad.pdf"
-        },
-        {
-          "tipo": "EJEMPLO",
-          "nombre": "Pistas del caso de inventario.pdf",
-          "ruta": "files/detectives_verdad/Pistas del caso de inventario.pdf"
-        }
-      ]
+      "caso_ejemplo": "En un inventario aparece una diferencia de dos unidades. Un reporte confirma el conteo; un mensaje informal atribuye la diferencia a una persona sin pruebas; falta consultar el registro de movimientos."
     },
     {
       "id": "relevo_compromisos",
@@ -192,19 +161,7 @@
       "cierre": "La responsabilidad se concreta en tareas, plazos y comunicación.",
       "fundamento": "Combina un relevo cooperativo con la organización participativa de tareas. El reto permite observar cómo la asignación de responsabilidades influye en el cumplimiento de una meta compartida.",
       "alternativa": "Las tarjetas pueden colocarse en el centro de cada mesa y repartirse por turnos, sin carreras.",
-      "caso_ejemplo": "Preparar tarjetas con la secuencia: recibir solicitud, comprobar información, asignar responsable, ejecutar tarea, verificar resultado y comunicar cierre.",
-      "archivos": [
-        {
-          "tipo": "INFORMATIVE",
-          "nombre": "Ficha - Relevo de compromisos.pdf",
-          "ruta": "files/relevo_compromisos/Ficha - Relevo de compromisos.pdf"
-        },
-        {
-          "tipo": "REGISTRO",
-          "nombre": "Registro de aplicación.xlsx",
-          "ruta": "files/relevo_compromisos/Registro de aplicación.xlsx"
-        }
-      ]
+      "caso_ejemplo": "Preparar tarjetas con la secuencia: recibir solicitud, comprobar información, asignar responsable, ejecutar tarea, verificar resultado y comunicar cierre."
     },
     {
       "id": "torre_acuerdos",
@@ -251,8 +208,7 @@
       ],
       "cierre": "Cumplir acuerdos facilita la confianza y la organización.",
       "fundamento": "Utiliza un reto de construcción cooperativa para poner en práctica acuerdos, distribución de funciones y adaptación ante cambios en las condiciones de trabajo.",
-      "alternativa": "La torre puede construirse sobre una mesa, con roles de coordinación, montaje y observación.",
-      "archivos": []
+      "alternativa": "La torre puede construirse sobre una mesa, con roles de coordinación, montaje y observación."
     },
     {
       "id": "fortalezas_ocultas",
@@ -300,8 +256,7 @@
       ],
       "cierre": "Liderar también significa identificar y facilitar las capacidades del equipo.",
       "fundamento": "Integra la identificación de fortalezas y la resolución colaborativa de problemas. El reto plantea la asignación de funciones de acuerdo con las capacidades y necesidades del equipo.",
-      "alternativa": "La misión puede resolverse mediante tarjetas y diálogo, sin dramatizaciones ni desplazamientos.",
-      "archivos": []
+      "alternativa": "La misión puede resolverse mediante tarjetas y diálogo, sin dramatizaciones ni desplazamientos."
     },
     {
       "id": "lider_cambia",
@@ -350,8 +305,7 @@
       "cierre": "Un liderazgo efectivo adapta su comunicación y promueve participación.",
       "fundamento": "Emplea la rotación de roles y la simulación de situaciones para experimentar distintas formas de dirigir, escuchar y coordinar a un equipo.",
       "alternativa": "El cambio de coordinación puede realizarse verbalmente, mientras los integrantes permanecen sentados.",
-      "caso_ejemplo": "Primera ronda: ordenar figuras por tamaño. Segunda ronda: además, alternar colores. Tercera ronda: presentar la solución y explicar cómo se distribuyeron las funciones.",
-      "archivos": []
+      "caso_ejemplo": "Primera ronda: ordenar figuras por tamaño. Segunda ronda: además, alternar colores. Tercera ronda: presentar la solución y explicar cómo se distribuyeron las funciones."
     },
     {
       "id": "dibujo_a_ciegas",
@@ -400,8 +354,7 @@
       ],
       "cierre": "La precisión mejora cuando se comprueba lo entendido.",
       "fundamento": "Parte de los ejercicios de comunicación mediante dibujo guiado por instrucciones verbales. La comparación de resultados facilita identificar errores de interpretación y oportunidades de mejora.",
-      "alternativa": "Quienes lo requieran pueden trabajar frente a frente con una barrera visual en lugar de sentarse espalda con espalda.",
-      "archivos": []
+      "alternativa": "Quienes lo requieran pueden trabajar frente a frente con una barrera visual en lugar de sentarse espalda con espalda."
     },
     {
       "id": "ruta_sin_errores",
@@ -450,8 +403,7 @@
       ],
       "cierre": "La excelencia operativa se construye con procesos claros y revisión oportuna.",
       "fundamento": "Utiliza la secuenciación de procesos y la solución colaborativa de problemas para analizar tareas, detectar fallas y establecer acciones correctivas.",
-      "alternativa": "Las figuras pueden dibujarse o representarse con tarjetas sobre la mesa, sin cuerdas ni movimiento.",
-      "archivos": []
+      "alternativa": "Las figuras pueden dibujarse o representarse con tarjetas sobre la mesa, sin cuerdas ni movimiento."
     },
     {
       "id": "nudo_instrucciones",
@@ -497,8 +449,7 @@
       ],
       "cierre": "La colaboración exige compartir información y asumir un objetivo común.",
       "fundamento": "Adapta los retos de coordinación grupal a un rompecabezas cooperativo sin contacto físico. La actividad exige intercambiar información, negociar decisiones y alcanzar un resultado común.",
-      "alternativa": "El equipo puede organizar su secuencia con tarjetas en una mesa en lugar de trasladarse entre puntos.",
-      "archivos": []
+      "alternativa": "El equipo puede organizar su secuencia con tarjetas en una mesa en lugar de trasladarse entre puntos."
     },
     {
       "id": "construccion_contrarreloj",
@@ -546,8 +497,7 @@
       ],
       "cierre": "El compromiso se observa en la colaboración y la adaptación, no únicamente en ganar.",
       "fundamento": "Se fundamenta en los desafíos de construcción cooperativa, que permiten practicar la coordinación, la distribución de funciones y la respuesta conjunta ante restricciones.",
-      "alternativa": "El puente puede montarse a nivel de mesa y cada participante asumir una función accesible.",
-      "archivos": []
+      "alternativa": "El puente puede montarse a nivel de mesa y cada participante asumir una función accesible."
     },
     {
       "id": "ideas_60_segundos",
@@ -596,8 +546,7 @@
       ],
       "cierre": "Innovar es proponer, seleccionar y poner a prueba mejoras.",
       "fundamento": "Aplica la lluvia de ideas y la generación de alternativas para explorar mejoras en situaciones laborales simuladas, antes de seleccionar una opción viable.",
-      "alternativa": "Las ideas pueden compartirse oralmente o mediante tarjetas, de acuerdo con las posibilidades del grupo.",
-      "archivos": []
+      "alternativa": "Las ideas pueden compartirse oralmente o mediante tarjetas, de acuerdo con las posibilidades del grupo."
     },
     {
       "id": "objeto_imposible",
@@ -644,8 +593,7 @@
       ],
       "cierre": "La creatividad gana valor cuando responde a necesidades reales.",
       "fundamento": "Emplea la generación de usos alternativos y la resolución creativa de retos con restricciones. La actividad promueve soluciones novedosas que también sean útiles y viables.",
-      "alternativa": "Los objetos pueden mostrarse mediante imágenes y las propuestas elaborarse desde el asiento.",
-      "archivos": []
+      "alternativa": "Los objetos pueden mostrarse mediante imágenes y las propuestas elaborarse desde el asiento."
     },
     {
       "id": "estaciones_respeto",
@@ -693,8 +641,7 @@
       "cierre": "El trato justo se expresa en decisiones y relaciones cotidianas.",
       "fundamento": "Combina estaciones de trabajo y análisis de casos para examinar distintas formas de actuar con respeto, equidad y responsabilidad en el entorno laboral.",
       "alternativa": "En espacios pequeños, las tarjetas de las estaciones circulan entre las mesas en lugar de desplazar a los equipos.",
-      "caso_ejemplo": "Una persona recibe comentarios en público sobre un error. El equipo debe proponer una forma respetuosa y objetiva de ofrecer retroalimentación.",
-      "archivos": []
+      "caso_ejemplo": "Una persona recibe comentarios en público sobre un error. El equipo debe proponer una forma respetuosa y objetiva de ofrecer retroalimentación."
     },
     {
       "id": "cambia_de_zapatos",
@@ -742,8 +689,7 @@
       ],
       "cierre": "Comprender la perspectiva ajena facilita acuerdos respetuosos.",
       "fundamento": "Utiliza la dramatización y el intercambio de roles para examinar una misma situación desde diferentes perspectivas y practicar la comunicación respetuosa.",
-      "alternativa": "Los participantes pueden narrar las escenas sin representarlas físicamente; el intercambio de perspectivas se mantiene.",
-      "archivos": []
+      "alternativa": "Los participantes pueden narrar las escenas sin representarlas físicamente; el intercambio de perspectivas se mantiene."
     },
     {
       "id": "mapa_impacto",
@@ -791,8 +737,7 @@
       "cierre": "La responsabilidad social exige anticipar efectos sobre diferentes personas.",
       "fundamento": "Se apoya en la identificación de grupos de interés y el análisis de consecuencias. La selección de posiciones permite reconocer cómo una misma acción afecta a diferentes personas.",
       "alternativa": "Los carteles de grupos de interés pueden presentarse en una mesa y cada equipo elegir su posición con tarjetas.",
-      "caso_ejemplo": "Se plantea una campaña voluntaria de ahorro de recursos. Analizar beneficios, posibles dificultades y personas que deben ser tomadas en cuenta antes de implementarla.",
-      "archivos": []
+      "caso_ejemplo": "Se plantea una campaña voluntaria de ahorro de recursos. Analizar beneficios, posibles dificultades y personas que deben ser tomadas en cuenta antes de implementarla."
     },
     {
       "id": "cadena_buenas_acciones",
@@ -839,8 +784,87 @@
       ],
       "cierre": "Contribuir a la comunidad requiere acciones responsables y sostenibles.",
       "fundamento": "Aplica la relación entre causas y consecuencias mediante un juego colaborativo. La actividad permite identificar acciones concretas y prever sus posibles efectos sociales.",
-      "alternativa": "La cadena de acciones y consecuencias puede construirse con tarjetas ordenadas sobre una mesa.",
-      "archivos": []
+      "alternativa": "La cadena de acciones y consecuencias puede construirse con tarjetas ordenadas sobre una mesa."
+    },
+    {
+      "id": "dinamicas_apertura",
+      "nombre": "Dinámicas de apertura",
+      "sigla": "APE",
+      "emoji": "🧊",
+      "categoria": "Dinámicas de apertura",
+      "color": "#ef4444",
+      "autores": "Selección de dinámicas de apertura para el banco de DIUNSA",
+      "objetivo": "Romper el hielo al inicio de una capacitación de trabajo para que las personas se sientan cómodas y tranquilas.",
+      "poblacion": "5 a 20 personas",
+      "duracion": "5 a 15 minutos",
+      "aplicacion": {
+        "modalidad": "Grupal, sin materiales",
+        "instrucciones": [
+          "Elige una dinámica según el tamaño del grupo y el tiempo disponible.",
+          "Explica la actividad en una o dos frases y da el primer ejemplo tú mismo.",
+          "Aclara que la participación es voluntaria y que nadie tiene que compartir más de lo que desee.",
+          "Al terminar, agradece la participación y conecta la actividad con el tema de la capacitación."
+        ]
+      },
+      "materiales": [
+        "No requiere materiales."
+      ],
+      "areas": [],
+      "calificacion": "",
+      "interpretacion": [],
+      "validez": "",
+      "uso_empresa": [
+        "Se utiliza al inicio de una capacitación de trabajo, antes del contenido principal.",
+        "Ayuda a que las personas se sientan cómodas y tranquilas desde el primer momento."
+      ],
+      "limitaciones": [
+        "Los retos no deben utilizarse para calificar el desempeño individual.",
+        "La participación es voluntaria: no se debe exigir contacto físico, vendar los ojos, realizar movimientos incómodos ni revelar experiencias personales.",
+        "Es un recurso de apoyo elaborado o adaptado: no implica una metodología oficial de DIUNSA ni que se haya evaluado su eficacia en la empresa; debe revisarse con la persona responsable de Capacitación y Desarrollo antes de su uso institucional."
+      ],
+      "preparacion": "No requiere preparación ni materiales. Basta con un espacio donde el grupo pueda sentarse en círculo o ponerse de pie.",
+      "reflexion": [],
+      "cierre": "",
+      "fundamento": "",
+      "alternativa": "",
+      "dinamicas": [
+        {
+          "nombre": "Dos verdades y una mentira",
+          "duracion": "10 a 15 minutos",
+          "descripcion": "Cada persona dice tres afirmaciones sobre sí misma (dos ciertas y una falsa) y el grupo adivina cuál es la mentira.",
+          "nota": "Si el grupo es de más de 12 personas, pueden hacerlo en parejas o en grupos de 4 para ahorrar tiempo."
+        },
+        {
+          "nombre": "Lo que nos une",
+          "duracion": "10 minutos",
+          "descripcion": "Una persona pasa al centro y dice algo cierto sobre sí misma, por ejemplo: «Tengo hermanos» o «Me gusta el café». Quienes también se identifiquen con eso se ponen de pie o dan un paso adelante. Se repite con varias personas.",
+          "nota": "Ayuda a descubrir cosas en común de forma natural y sin presión."
+        },
+        {
+          "nombre": "Presentación en parejas",
+          "duracion": "10 a 15 minutos",
+          "descripcion": "Se juntan en parejas y conversan 2 minutos sobre estas preguntas: ¿cómo te llamas, qué haces y qué hobby o comida favorita tienes? Luego cada persona presenta a su compañero o compañera ante el grupo.",
+          "nota": "Es menos intimidante que hablar de uno mismo y fomenta la escucha."
+        },
+        {
+          "nombre": "Una palabra para hoy",
+          "duracion": "5 minutos",
+          "descripcion": "En círculo, cada participante dice su nombre y una palabra que describa cómo se siente hoy o qué espera de la capacitación.",
+          "nota": "Es rápida, permite que todos participen y le da al facilitador una idea del ánimo del grupo."
+        },
+        {
+          "nombre": "¿Esto o aquello?",
+          "duracion": "10 minutos",
+          "descripcion": "El facilitador plantea dos opciones sencillas, por ejemplo: café o té, playa o montaña, mañana o noche. Cada persona se ubica a un lado del salón según su preferencia y, si lo desea, comenta brevemente por qué la eligió. Se repite con tres o cuatro pares de opciones.",
+          "nota": "Mantiene al grupo en movimiento y muestra gustos en común sin tocar temas personales."
+        },
+        {
+          "nombre": "Nombre y gesto",
+          "duracion": "5 a 10 minutos",
+          "descripcion": "En círculo, cada persona dice su nombre acompañado de un gesto o movimiento sencillo. Después de cada turno, el grupo repite el nombre y el gesto juntos.",
+          "nota": "Ayuda a recordar los nombres y afloja la tensión inicial con un poco de humor."
+        }
+      ]
     }
   ]
 }

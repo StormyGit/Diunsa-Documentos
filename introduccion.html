@@ -59,15 +59,30 @@
     .badge { display:inline-flex; align-items:center; gap:.35rem; padding:.2rem .65rem; border-radius:9999px; font-size:.72rem; font-weight:700; background:var(--pill); color:var(--navy); }
     .callout { border-left:4px solid var(--blue); background:var(--pill); border-radius:0 1rem 1rem 0; padding:1rem 1.1rem; color:#475569; }
     :focus-visible { outline:2px solid var(--blue); outline-offset:2px; }
-  </style>
+
+
+/* pie de página */
+.sitefoot{background:#13335c;color:#fff;margin-top:1rem;font-family:"Source Sans 3",system-ui,sans-serif}
+.sf-in{max-width:1240px;margin:0 auto;padding:3rem 1.5rem 2rem}
+.sf-cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),max-content));gap:2rem 5rem}
+.sitefoot h2{font-family:"Bricolage Grotesque","Source Sans 3",sans-serif;font-size:1.5rem;font-weight:800;color:#fff;margin:0 0 1.1rem;letter-spacing:-.01em;line-height:1.2}
+.sitefoot h2:after{display:none}
+.sitefoot p{margin:0 0 .6rem;font-size:17px;line-height:1.5;color:#fff;overflow-wrap:anywhere}
+.sitefoot a{color:#fff;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.4)}
+.sitefoot a:hover{border-bottom-color:#fff}
+.sitefoot .sf-copy{margin:2.5rem 0 0;padding-top:1.5rem;border-top:1px solid rgba(255,255,255,.18);text-align:center;font-style:italic;font-size:15px;color:#d5e2f3}
+@media(max-width:600px){.sf-in{padding:2rem 1.2rem 1.5rem}.sitefoot h2{font-size:1.3rem}.sitefoot p{font-size:16px}.sitefoot .sf-copy{font-size:13px;margin-top:1.8rem}}
+@media print{.sitefoot{display:none!important}}
+
+
+</style>
 </head>
 <body class="font-sans antialiased">
 
 <header class="sticky top-0 z-40 bg-white border-b border-[#e5e8f3]">
   <div class="max-w-6xl mx-auto px-4 py-3 flex items-center gap-3 sm:gap-6 flex-wrap">
     <a href="index.html" class="flex items-center gap-2 shrink-0">
-      <img src="icon.png" alt="" class="h-9 w-auto" onerror="this.style.display='none'">
-      <span class="text-[28px] font-extrabold tracking-tight leading-none" style="color:var(--navy)">Diunsa</span>
+      <img src="logo.png" alt="" class="h-9 w-auto" onerror="this.style.display='none'">
     </a>
     <nav class="ml-auto flex items-center gap-1 text-sm font-semibold">
       <a href="introduccion.html" class="btn px-5 py-2" aria-current="page">Introducción</a>
@@ -506,10 +521,23 @@
   </div>
 </main>
 
-<footer class="mt-10 text-white" style="background:var(--navy)">
-  <div class="max-w-6xl mx-auto px-4 pt-10 pb-6">
-    <div id="ftrCols" class="grid gap-8 sm:grid-cols-2 lg:grid-cols-4"></div>
-    <p class="mt-10 text-center text-xs italic text-white/80" id="ftrBottom"></p>
+<footer class="sitefoot">
+  <div class="sf-in">
+    <div class="sf-cols">
+      <section aria-labelledby="sf-autor">
+        <h2 id="sf-autor">Autor</h2>
+        <p>Reyna Alicia Cruz Hernadez</p>
+        <p><a href="mailto:reyna.cruz@ujcv.edu.hn">reyna.cruz@ujcv.edu.hn</a></p>
+        <p>Psicología Industrial</p>
+        <p>Universidad José Cecilio del Valle (UJCV)</p>
+      </section>
+      <section aria-labelledby="sf-prac">
+        <h2 id="sf-prac">Práctica profesional</h2>
+        <p>DIUNSA</p>
+        <p>2026</p>
+      </section>
+    </div>
+    <p class="sf-copy">© 2026 DIUNSA • Reyna Alicia Cruz Hernadez • Psicología Industrial (Universidad José Cecilio del Valle (UJCV))</p>
   </div>
 </footer>
 

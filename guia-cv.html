@@ -11,8 +11,6 @@
   --navy:#13335c; --blue:#0b64c0; --tint:#eef4fb; --good:#1e6b4a; --bad:#a43a3a;
   --fs:20px;
 }
-:root[data-theme="sepia"]{--bg:#d9cfbd;--page:#f4ecd8;--ink:#33291a;--muted:#6d5f48;--rule:#d8caa8;--navy:#4a3516;--blue:#8a4b12;--tint:#ebdfc2;--good:#3d6b2f;--bad:#9a3a2a}
-:root[data-theme="night"]{--bg:#0c1118;--page:#151c26;--ink:#d9e0ea;--muted:#93a1b3;--rule:#2a3544;--navy:#bcd6f5;--blue:#6db1ff;--tint:#1b2533;--good:#6fcf9f;--bad:#f08a8a}
 *{box-sizing:border-box}
 html{scroll-padding-top:4.5rem}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:"Source Serif 4",Georgia,serif;font-size:var(--fs);line-height:1.7;transition:background .2s}
@@ -49,8 +47,8 @@ a{color:var(--blue)}
 .chapter{background:var(--page);border:1px solid var(--rule);border-radius:4px;padding:clamp(1.5rem,6vw,4.5rem) clamp(1.25rem,7vw,5.5rem);box-shadow:0 1px 0 var(--rule),0 18px 40px -22px rgba(10,25,45,.35);margin-bottom:2rem}
 .js .chapter{display:none;min-height:70vh}
 .js .chapter.on{display:block}
-.chapter>*{max-width:34em;margin-left:auto;margin-right:auto}
-.chapter>.wide{max-width:40em}
+.chapter>*{max-width:calc(var(--fs)*34);margin-left:auto;margin-right:auto}
+.chapter>.wide{max-width:calc(var(--fs)*40)}
 .num{font-size:5rem;line-height:1;font-weight:700;color:var(--blue);opacity:.9;margin:0 auto .25rem;font-feature-settings:"lnum"}
 h1,h2{color:var(--navy);line-height:1.2;letter-spacing:-.01em;margin:0 auto 1.5rem}
 h2{font-size:1.9rem;font-weight:700}
@@ -106,7 +104,7 @@ dl.fields dd{margin:.15rem 0 0;color:var(--ink)}
 .pager b{color:var(--navy);font-weight:600}
 .foot{text-align:center;color:var(--muted);font-size:13px;font-family:"Source Sans 3",sans-serif;padding:0 1rem 2rem}
 
-@media(max-width:600px){.num{font-size:3.6rem}.bar .title{display:none}.bar select{max-width:none;flex:1}}
+
 @media print{#cvside,.bar,.pager,.start,.foot{display:none!important}body{background:#fff;font-size:12pt}.js .chapter{display:block!important;min-height:0}.chapter{box-shadow:none;border:0;break-after:page}}
 
 .sem{border-left:5px solid var(--rule);padding:.5rem 0 .5rem 1rem;margin:1rem auto}
@@ -121,7 +119,7 @@ dl.fields dd{margin:.15rem 0 0;color:var(--ink)}
 .res.v{border-color:#2e9b66}.res.a{border-color:#e0a21a}.res.r{border-color:#c94a4a}
 ol.steps{padding-left:1.3rem}ol.steps li{margin-bottom:.8rem}
 
-.chapter>.xl{max-width:48em}
+.chapter>.xl{max-width:calc(var(--fs)*48)}
 .final{border:1px solid var(--rule);background:var(--tint);border-radius:3px;padding:1.5rem clamp(1rem,4vw,2.2rem);font-size:.85em;line-height:1.6}
 .final .nm{display:block;font-size:1.7em;font-weight:700;color:var(--navy);line-height:1.2}
 .final .ct{color:var(--muted);margin:.3rem 0 .2rem}
@@ -131,12 +129,12 @@ ol.steps{padding-left:1.3rem}ol.steps li{margin-bottom:.8rem}
 .fr:first-child{border-top:0;padding-top:0}
 .why{font-family:"Source Sans 3",sans-serif;font-size:.85em;color:var(--muted);border-left:3px solid var(--blue);padding-left:.7rem;align-self:start}
 .why b{color:var(--navy);display:block}
-.act{font-family:"Source Sans 3",sans-serif;font-size:15px;margin:1.2rem auto 0;background:var(--navy);color:var(--page);border:0;border-radius:6px;padding:.65rem 1.1rem;cursor:pointer;display:block}
-.act:hover{background:var(--blue)}
+.printbtn{font-family:"Source Sans 3",sans-serif;font-size:15px;margin:1.2rem auto 0;background:var(--navy);color:var(--page);border:0;border-radius:6px;padding:.65rem 1.1rem;cursor:pointer;display:block}
+.printbtn:hover{background:var(--blue)}
 @media(max-width:640px){.fr{grid-template-columns:1fr;gap:.5rem}}
 .print-one .chapter:not(.on){display:none!important}
 .print-one .why{display:none}
-@media print{.act{display:none!important}}
+@media print{.printbtn{display:none!important}}
 
 /* ===== rediseño dinámico ===== */
 body{background-image:radial-gradient(var(--rule) 1px,transparent 1px);background-size:24px 24px}
@@ -204,17 +202,71 @@ ol.steps li:not(:last-child):after{content:"";position:absolute;left:1.04rem;top
 .js .role.act{animation:rise .35s both}
 .cvb.new{animation:rise .5s both}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}.cart .ck{stroke-dashoffset:0}.cart .lg:nth-child(3){opacity:1}}
+
+/* ajustes para pantallas pequeñas */
+.cover .org{display:block;width:fit-content;max-width:100%}
+.ctext{min-width:0}
+.bar .title{flex:0 0 auto}
+.bar select{flex:0 1 auto;min-width:0}
+@media(max-width:600px){
+  :root{--fs:18px}
+  .bar-in{gap:.6rem;padding:.55rem .8rem}
+  .bar .title{font-size:14px;white-space:nowrap;margin-right:0}
+  .bar select{flex:1;max-width:none;font-size:14px}
+  .stage{margin-top:1rem;padding:0 .6rem}
+  .chapter{padding:1.4rem 1.1rem}
+  .chapter.cover{padding:1.6rem 1.2rem}
+  .cover h1{font-size:2.3rem}
+  .cover .org{font-size:.8em}
+  .cover .sub{font-size:1.05em}
+  .tab{font-size:13px}
+}
+
+/* logo */
+.brand{display:flex;align-items:center;gap:.7rem;min-width:0;margin-right:auto}
+.logo{display:flex;align-items:center;flex:0 0 auto}
+.logo img{display:block;height:34px;width:auto;max-width:150px;object-fit:contain}
+.logo-fb{display:none;font-family:"Bricolage Grotesque","Source Sans 3",sans-serif;font-weight:800;font-size:18px;color:var(--navy);letter-spacing:-.01em}
+.logo.nologo img{display:none}
+.logo.nologo .logo-fb{display:block}
+.brand .title{margin-right:0;border-left:1px solid var(--rule);padding-left:.7rem;line-height:1.2}
+@media(max-width:600px){
+  .bar-in{gap:.5rem}
+  .brand{gap:.5rem}
+  .logo img{height:28px;max-width:84px}
+  .logo-fb{font-size:16px}
+  .brand .title{padding-left:.5rem;font-size:13px;white-space:normal;max-width:6.5em}
+  .bar select{min-width:0}
+}
+
+
+
+
+/* pie de página */
+.sitefoot{background:#13335c;color:#fff;margin-top:1rem;font-family:"Source Sans 3",system-ui,sans-serif}
+.sf-in{max-width:1240px;margin:0 auto;padding:3rem 1.5rem 2rem}
+.sf-cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),max-content));gap:2rem 5rem}
+.sitefoot h2{font-family:"Bricolage Grotesque","Source Sans 3",sans-serif;font-size:1.5rem;font-weight:800;color:#fff;margin:0 0 1.1rem;letter-spacing:-.01em;line-height:1.2}
+.sitefoot h2:after{display:none}
+.sitefoot p{margin:0 0 .6rem;font-size:17px;line-height:1.5;color:#fff;overflow-wrap:anywhere}
+.sitefoot a{color:#fff;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.4)}
+.sitefoot a:hover{border-bottom-color:#fff}
+.sitefoot .sf-copy{margin:2.5rem 0 0;padding-top:1.5rem;border-top:1px solid rgba(255,255,255,.18);text-align:center;font-style:italic;font-size:15px;color:#d5e2f3}
+@media(max-width:600px){.sf-in{padding:2rem 1.2rem 1.5rem}.sitefoot h2{font-size:1.3rem}.sitefoot p{font-size:16px}.sitefoot .sf-copy{font-size:13px;margin-top:1.8rem}}
+@media print{.sitefoot{display:none!important}}
+
+
 </style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="i-light" viewBox="0 0 24 24"><rect x="7" y="2" width="10" height="20" rx="3"/><circle cx="12" cy="7" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="12" cy="17" r="1.6"/></symbol><symbol id="i-id" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="11" r="2"/><path d="M6 16c.6-1.6 1.8-2.2 3-2.2s2.4.6 3 2.2M14 10h4M14 14h4"/></symbol><symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20c1-4 4-6 8-6s7 2 8 6"/></symbol><symbol id="i-cap" viewBox="0 0 24 24"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11.5V16c0 1.5 3 3 6 3s6-1.5 6-3v-4.5M22 9v6"/></symbol><symbol id="i-briefcase" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a1 1 0 011-1h4a1 1 0 011 1v2M3 13h18"/></symbol><symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></symbol><symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.7-3.5 3.2-5 6.5-5s5.8 1.5 6.5 5"/><circle cx="17" cy="9" r="2.5"/><path d="M17 14c2.5 0 4 1.2 4.5 4"/></symbol><symbol id="i-doc" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h6"/></symbol><symbol id="i-warn" viewBox="0 0 24 24"><path d="M12 3l10 17H2z"/><path d="M12 10v4M12 17v.5"/></symbol><symbol id="i-clip" viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4h6v3H9zM8.5 13l2.5 2.5L16 10.5"/></symbol><symbol id="i-badge" viewBox="0 0 24 24"><circle cx="12" cy="10" r="6"/><path d="M8.5 15.5L7 21l5-2.5 5 2.5-1.5-5.5M9.3 10l2 2 3.5-3.5"/></symbol><symbol id="i-cash" viewBox="0 0 24 24"><rect x="4" y="12" width="16" height="8" rx="1.5"/><path d="M7 12V6h10v6M8 16h2M14 16h2"/></symbol><symbol id="i-box" viewBox="0 0 24 24"><path d="M12 3l8 4v10l-8 4-8-4V7z"/><path d="M4 7l8 4 8-4M12 11v10"/></symbol><symbol id="i-tag" viewBox="0 0 24 24"><path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8.5" r="1.3"/></symbol><symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 6h7l2 2h9v11H3z"/></symbol><symbol id="i-headset" viewBox="0 0 24 24"><path d="M4 14v-2a8 8 0 0116 0v2"/><rect x="3" y="14" width="4" height="6" rx="1.5"/><rect x="17" y="14" width="4" height="6" rx="1.5"/><path d="M19 20c0 1.5-2 2-5 2"/></symbol></defs></svg>
 <header class="bar">
   <div class="bar-in">
-    <span class="title">DIUNSA · Revisión de CV</span>
+    <div class="brand">
+      <span class="logo"><img src="logo.png" alt="DIUNSA" onerror="this.parentNode.classList.add('nologo')"><b class="logo-fb">DIUNSA</b></span>
+      <span class="title">Revisión de CV</span>
+    </div>
     <select id="toc" aria-label="Ir a un capítulo"></select>
-    <button id="sm" aria-label="Reducir letra">A−</button>
-    <button id="lg" aria-label="Aumentar letra">A+</button>
-    <button id="th" aria-label="Cambiar tema de lectura">Tema</button>
   </div>
   <div class="progress"><i id="pg"></i></div>
 </header>
@@ -461,7 +513,7 @@ ol.steps li:not(:last-child):after{content:"";position:absolute;left:1.04rem;top
     </tbody>
   </table>
   <h3>Qué no puede influir en la decisión</h3>
-  <p>No se descarta ni se favorece a nadie por su edad, sexo, aspecto físico, religión, estado civil, embarazo, ideas políticas, origen o discapacidad. Se evalúa solo si la persona puede hacer el trabajo y si su información es verdadera.</p>
+  <p>No se descarta ni se favorece a nadie por su edad, sexo, aspecto físico, religión, estado civil, ideas políticas, origen o discapacidad. Se evalúa solo si la persona puede hacer el trabajo y si su información es verdadera.</p>
 </article>
 
 <article class="chapter" id="s10" data-cv="6" data-title="10. Ficha de revisión">
@@ -498,17 +550,43 @@ ol.steps li:not(:last-child):after{content:"";position:absolute;left:1.04rem;top
   </div>
   <p class="small" style="margin-top:1rem">Datos ficticios, solo como ejemplo.</p>
   <!--
-  <button class="act" id="prt">Imprimir o guardar este CV como PDF</button>
+  <button class="printbtn" id="prt">Imprimir o guardar este CV como PDF</button>
   -->
 </article>
 
 <article class="chapter" id="fuentes" data-title="Fuentes de consulta">
   <h2>Fuentes de consulta</h2>
-  <p class="small">La estructura de un CV se basa en las fuentes siguientes. Los criterios por puesto y los pasos de verificación son orientaciones prácticas del área y pueden ajustarse a cada vacante.</p>
-  <ol class="refs">
+  <p class="small">Las fuentes están agrupadas según la parte de la guía que respaldan. Los criterios por puesto y los pasos de verificación son orientaciones prácticas del área y pueden ajustarse a cada vacante. Las fichas de O*NET y del BLS describen ocupaciones en Estados Unidos: se usaron como referencia general de tareas y habilidades, no como requisitos locales.</p>
+  <h3>Estructura y contenido del CV (capítulos 2 a 5 y 8)</h3>
+  <ol class="refs" start="1">
     <li>Comisión Europea. (s. f.). <em>Crear tu CV Europass</em>. Europass. <a href="https://europass.europa.eu/es/create-europass-cv" target="_blank" rel="noopener">https://europass.europa.eu/es/create-europass-cv</a></li>
     <li>Consejo de la Unión Europea. (s. f.). <em>Breve guía para lograr un currículum eficaz en las instituciones de la UE</em>. <a href="https://www.consilium.europa.eu/es/general-secretariat/careers/candidate-toolkit/effective-cvs-for-eu-jobs/" target="_blank" rel="noopener">https://www.consilium.europa.eu/es/general-secretariat/careers/candidate-toolkit/effective-cvs-for-eu-jobs/</a></li>
     <li>Servicio Navarro de Empleo–Nafar Lansare. (s. f.). <em>Claves al preparar un currículum vitae</em>. Gobierno de Navarra. <a href="https://www.navarra.es/es/empleo/orientacion-profesional/claves-al-preparar-un-curriculum-vitae" target="_blank" rel="noopener">https://www.navarra.es/es/empleo/orientacion-profesional/claves-al-preparar-un-curriculum-vitae</a></li>
+    <!--
+      <li>Bureau of Labor Statistics. (s. f.). <em>Currículum, solicitudes y cartas de presentación</em>. Occupational Outlook Handbook. U.S. Department of Labor. <a href="https://www.bls.gov/es/ooh/about/curriculum.htm" target="_blank" rel="noopener">https://www.bls.gov/es/ooh/about/curriculum.htm</a></li>
+      -->
+    
+    <li>Empleos.hn. (s. f.). <em>Manual para crear un CV efectivo</em>. <a href="https://empleos.hn/assets/desca/Manual%20para%20Crear%20un%20CV%20Efectivo.pdf" target="_blank" rel="noopener">https://empleos.hn/assets/desca/Manual%20para%20Crear%20un%20CV%20Efectivo.pdf</a></li>
+  </ol>
+  <h3>Habilidades según el puesto (capítulo 6)</h3>
+  <ol class="refs" start="6">
+    <li>O*NET OnLine. (s. f.). <em>Summary report for: 41-2011.00 – Cashiers</em>. U.S. Department of Labor, Employment and Training Administration. <a href="https://www.onetonline.org/link/summary/41-2011.00" target="_blank" rel="noopener">https://www.onetonline.org/link/summary/41-2011.00</a></li>
+    <li>O*NET OnLine. (s. f.). <em>Summary report for: 53-7065.00 – Stockers and Order Fillers</em>. U.S. Department of Labor, Employment and Training Administration. <a href="https://www.onetonline.org/link/summary/53-7065.00" target="_blank" rel="noopener">https://www.onetonline.org/link/summary/53-7065.00</a></li>
+    <li>O*NET OnLine. (s. f.). <em>Details report for: 41-2031.00 – Retail Salespersons</em>. U.S. Department of Labor, Employment and Training Administration. <a href="https://www.onetonline.org/link/details/41-2031.00" target="_blank" rel="noopener">https://www.onetonline.org/link/details/41-2031.00</a></li>
+    <li>O*NET OnLine. (s. f.). <em>Summary report for: 43-6014.00 – Secretaries and Administrative Assistants, Except Legal, Medical, and Executive</em>. U.S. Department of Labor, Employment and Training Administration. <a href="https://www.onetonline.org/link/summary/43-6014.00" target="_blank" rel="noopener">https://www.onetonline.org/link/summary/43-6014.00</a></li>
+    <li>O*NET OnLine. (s. f.). <em>Summary report for: 43-4051.00 – Customer Service Representatives</em>. U.S. Department of Labor, Employment and Training Administration. <a href="https://www.onetonline.org/link/summary/43-4051.00" target="_blank" rel="noopener">https://www.onetonline.org/link/summary/43-4051.00</a></li>
+    <li>Bureau of Labor Statistics. (s. f.). <em>Cashiers</em>. Occupational Outlook Handbook. U.S. Department of Labor. <a href="https://www.bls.gov/ooh/Sales/Cashiers.htm" target="_blank" rel="noopener">https://www.bls.gov/ooh/Sales/Cashiers.htm</a></li>
+  </ol>
+  <h3>Referencias y verificación (capítulos 7 y 9)</h3>
+  <ol class="refs" start="12">
+    <li>Maurer, R. (2015, 16 de diciembre). <em>Reference check checkup</em>. SHRM. <a href="https://www.shrm.org/in/topics-tools/news/talent-acquisition/reference-check-checkup" target="_blank" rel="noopener">https://www.shrm.org/in/topics-tools/news/talent-acquisition/reference-check-checkup</a></li>
+    <li>Maurer, R. (2017, 28 de abril). <em>Past employment checks are critical to the hiring process</em>. SHRM. <a href="https://www.shrm.org/in/topics-tools/news/talent-acquisition/past-employment-checks-critical-to-hiring-process" target="_blank" rel="noopener">https://www.shrm.org/in/topics-tools/news/talent-acquisition/past-employment-checks-critical-to-hiring-process</a></li>
+    <li>SHRM. (s. f.). <em>Creative, compliant ways to check references</em>. <a href="https://www.shrm.org/topics-tools/news/talent-acquisition/creative-compliant-ways-to-check-references" target="_blank" rel="noopener">https://www.shrm.org/topics-tools/news/talent-acquisition/creative-compliant-ways-to-check-references</a></li>
+  </ol>
+  <h3>Igualdad y no discriminación (capítulos 2 y 9)</h3>
+  <ol class="refs" start="16">
+    <li>Organización Internacional del Trabajo. (1958). <em>Convenio sobre la discriminación (empleo y ocupación), núm. 111</em>. NORMLEX. <a href="https://www.ilo.org/dyn/normlex/en/f?p=NORMLEXPUB:12100:0::NO::P12100_INSTRUMENT_ID:312256" target="_blank" rel="noopener">https://www.ilo.org/dyn/normlex/en/f?p=NORMLEXPUB:12100:0::NO::P12100_INSTRUMENT_ID:312256</a></li>
+    <li>Matute López, D. E., y Rodríguez Mejía, G. (Eds.). (s. f.). <em>Código del Trabajo de Honduras. Decreto n.º 189 de 1959. Edición rubricada y concordada con las normas nacionales e internacionales del trabajo</em>. Organización Internacional del Trabajo. <a href="https://portalunico.iaip.gob.hn/ver_archivo/MTI3OTQ5" target="_blank" rel="noopener">https://portalunico.iaip.gob.hn/ver_archivo/MTI3OTQ5</a></li>
   </ol>
 </article>
 </main>
@@ -531,7 +609,27 @@ ol.steps li:not(:last-child):after{content:"";position:absolute;left:1.04rem;top
   <button id="prev"><small>Anterior</small><b></b></button>
   <button id="next"><small>Siguiente</small><b></b></button>
 </nav>
-<div class="foot">DIUNSA · Guía para revisar currículums · Recurso interno de reclutamiento</div>
+
+
+<footer class="sitefoot">
+  <div class="sf-in">
+    <div class="sf-cols">
+      <section aria-labelledby="sf-autor">
+        <h2 id="sf-autor">Autor</h2>
+        <p>Reyna Alicia Cruz Hernadez</p>
+        <p><a href="mailto:reyna.cruz@ujcv.edu.hn">reyna.cruz@ujcv.edu.hn</a></p>
+        <p>Psicología Industrial</p>
+        <p>Universidad José Cecilio del Valle (UJCV)</p>
+      </section>
+      <section aria-labelledby="sf-prac">
+        <h2 id="sf-prac">Práctica profesional</h2>
+        <p>DIUNSA</p>
+        <p>2026</p>
+      </section>
+    </div>
+    <p class="sf-copy">© 2026 DIUNSA • Reyna Alicia Cruz Hernadez • Psicología Industrial (Universidad José Cecilio del Valle (UJCV))</p>
+  </div>
+</footer>
 
 <script>
 (function(){
@@ -539,8 +637,7 @@ ol.steps li:not(:last-child):after{content:"";position:absolute;left:1.04rem;top
   var ch=[].slice.call(document.querySelectorAll('.chapter')), cur=0;
   var toc=document.getElementById('toc'), pg=document.getElementById('pg');
   var prev=document.getElementById('prev'), next=document.getElementById('next');
-  var root=document.documentElement, themes=['light','sepia','night'];
-  function store(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}}
+  var root=document.documentElement;
 
   ch.forEach(function(c,i){var o=document.createElement('option');o.value=i;o.textContent=c.dataset.title;toc.appendChild(o)});
 
@@ -591,17 +688,6 @@ ol.steps li:not(:last-child):after{content:"";position:absolute;left:1.04rem;top
     if(e.key==='ArrowRight')show(cur+1);
     if(e.key==='ArrowLeft')show(cur-1);
   });
-
-  var fs=parseInt(store('cv-fs'))||20;
-  function size(d){fs=Math.max(16,Math.min(28,fs+d));root.style.setProperty('--fs',fs+'px');store('cv-fs',fs)}
-  document.getElementById('sm').onclick=function(){size(-2)};
-  document.getElementById('lg').onclick=function(){size(2)};
-  size(0);
-
-  var t=store('cv-theme')||'light';
-  function theme(n){t=n;if(n==='light')root.removeAttribute('data-theme');else root.setAttribute('data-theme',n);store('cv-theme',n)}
-  document.getElementById('th').onclick=function(){theme(themes[(themes.indexOf(t)+1)%3])};
-  theme(t);
 
   var fi=[].slice.call(document.querySelectorAll('#ficha input')),rs=document.getElementById('res');
   function ficha(){var n=fi.filter(function(x){return x.checked}).length,k=n>=9?'v':n>=6?'a':n?'r':'',t=n>=9?'Verde: puede avanzar.':n>=6?'Amarillo: verifica lo que falta antes de avanzar.':'Faltan comprobaciones: revisa lo pendiente o consulta a la jefatura.';
